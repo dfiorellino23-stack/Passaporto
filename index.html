@@ -88,6 +88,7 @@ main{max-width:1000px;margin:auto;padding:6px 12px 30px}
 textarea{width:100%;min-height:80px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px;resize:vertical}
 .itwrap{height:calc(100svh - 300px);min-height:420px}.itwrap svg{height:100%}
 .rlab{font-size:11px;fill:var(--ink);opacity:.7;text-anchor:middle;pointer-events:none;font-weight:600}
+.itback{position:absolute;left:10px;top:10px;display:none;border:0;background:var(--ink);color:var(--bg);border-radius:14px;padding:9px 14px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .regp{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:10px}.regh{display:flex;align-items:center;gap:10px}.regh h2{margin:0;font-size:22px;flex:1}
 .zone.flash{border-color:var(--coral);box-shadow:0 0 0 3px var(--coralS)}
 .pe{width:32px;height:32px;flex:none;border:0;background:none;cursor:pointer;color:var(--soft);font-size:16px}
@@ -201,7 +202,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <section class="view" id="v-ita">
 <div class="sum" id="itahead"></div>
-<div class="mapwrap itwrap"><svg id="itmap"></svg></div>
+<div class="mapwrap itwrap"><svg id="itmap"></svg><button class="itback" id="itback">← Tutta l'Italia</button></div>
 <div class="monthbar"><div class="mchips" id="itm" style="margin-top:0"></div><div class="fchips" id="itt"></div></div>
 <div id="itreg"></div><div id="itpicks"></div>
 </section>
@@ -546,16 +547,17 @@ function curTypes(c,n){const p=c==="Italia"?ITP.find(x=>x.n===n):null;if(p)retur
 function curMonths(c,n){const p=c==="Italia"?ITP.find(x=>x.n===n):null;if(p)return new Set(p.m);const cc=byName[c];const z=cc&&cc.z&&cc.z.find(z=>z.n===n);return new Set(z?z.m:[])}
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.pnote;if(k===undefined)return;const i=k.indexOf("|");const c=k.slice(0,i),n=k.slice(i+1);const v=e.target.value;pset(c,n,"note",v.trim()?v:"");persist()});
 function addBox(c,list,r){return `<div class="lbl">Aggiungi una città o un posto</div><div class="addp"><input type="text" id="newp" list="plist" placeholder="Scrivi o scegli…"><datalist id="plist">${(list||[]).map(x=>`<option value="${esc(x)}">`).join("")}</datalist><button class="sm" data-addp="${esc(c)}|v${r?"|"+esc(r):""}">✓ Visto</button><button class="sm" data-addp="${esc(c)}|f${r?"|"+esc(r):""}">★ Voglio</button></div>`}
-function drawRegion(){const r=curR;const ps=ITP.filter(p=>p.r===r);const mine=myPlaces("Italia").filter(([n,p])=>p.r===r);
+function drawRegion(){const r=curR;const ps=ITP.filter(p=>p.r===r).sort((a,b)=>itActive()?(itMatch(b)-itMatch(a)):0);const mine=myPlaces("Italia").filter(([n,p])=>p.r===r);
 sheet.innerHTML=`<button class="xbtn" data-close="1" aria-label="Chiudi">✕</button><div class="sh-top"><span class="flag">🇮🇹</span><div><h2>${esc(r)}</h2><div class="tags"><span class="tag">${ps.filter(p=>P("Italia",p.n).v).length+mine.filter(([n,p])=>p.v).length} posti visti</span></div></div></div>
 <div class="acts" style="grid-template-columns:1fr"><button class="act v ${regState(r).v?"on":""}" data-rv="1"><b>✓</b>${regState(r).v?"Regione visitata":"Ho visitato la regione"}</button></div>
 <div class="lbl">Dove andare</div><div class="zones">${ps.map(p=>placeRow("Italia",p.n,p.t,p.m,itActive()&&itMatch(p)?"hit":"")).join("")}${mine.map(([n])=>placeRow("Italia",n)).join("")}</div>
 ${addBox("Italia",[],r)}<div class="mt" style="color:var(--soft);font-size:12px;margin-top:10px">Periodi indicativi, verifica prima di partire.</div>`}
 
 /* regione: zoom + comuni */
-function openRegion(r){curR=r;tab("ita");const f=itFS.find(x=>regName(x)===r);if(f){const[[x0,y0],[x1,y1]]=itPA.bounds(f);const k=Math.min(30,.85/Math.max((x1-x0)/600,(y1-y0)/700));itSvg.transition().duration(800).call(itZ.transform,d3.zoomIdentity.translate(300,350).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2))}ita();setTimeout(()=>{const el=document.getElementById("itreg");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},850)}
+function openRegion(r){curR=r;if(!document.getElementById("v-ita").classList.contains("on"))tab("ita");const f=itFS.find(x=>regName(x)===r);if(f){const[[x0,y0],[x1,y1]]=itPA.bounds(f);const k=Math.min(30,.85/Math.max((x1-x0)/600,(y1-y0)/700));itSvg.transition().duration(800).call(itZ.transform,d3.zoomIdentity.translate(300,350).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2))}ita()}
+itback.onclick=()=>backItaly();
 function backItaly(){curR=null;itSvg.transition().duration(700).call(itZ.transform,d3.zoomIdentity);ita()}
-function drawRegion(){const box=document.getElementById("itreg");if(!curR){box.innerHTML="";return}const r=curR;const ps=ITP.filter(p=>p.r===r);const mine=myPlaces("Italia").filter(([n,p])=>p.r===r);
+function drawRegion(){const box=document.getElementById("itreg");if(!curR){box.innerHTML="";return}const r=curR;const ps=ITP.filter(p=>p.r===r).sort((a,b)=>itActive()?(itMatch(b)-itMatch(a)):0);const mine=myPlaces("Italia").filter(([n,p])=>p.r===r);
 const nv=ps.filter(p=>P("Italia",p.n).v).length+mine.filter(([n,p])=>p.v).length;
 box.innerHTML=`<div class="regp"><div class="regh"><button class="sm" data-back="1">← Italia</button><h2>${esc(r)}</h2><span class="mt" style="color:var(--soft)">${nv} visti</span></div>
 <div class="acts" style="grid-template-columns:1fr;margin:8px 0"><button class="act v ${regState(r).v?"on":""}" data-rv="1"><b>✓</b>${regState(r).v?"Regione visitata":"Ho visitato la regione"}</button></div>
@@ -569,7 +571,9 @@ const en=sel.enter().append("g").attr("class","dot").style("cursor","pointer").o
 en.append("circle");en.append("text").attr("class","rlab").text(d=>d.n);
 itDots.selectAll("g.dot").attr("transform",d=>{const p=itPJ(d.ll);return`translate(${p[0]},${p[1]})`});
 itDots.selectAll("circle").attr("r",6/k).attr("stroke","var(--ink)").attr("stroke-width",1.5/k).attr("fill",d=>{const p=P("Italia",d.n);return p.v?"var(--sea)":p.f?"var(--sun)":"var(--card)"});
-itDots.selectAll("text").style("font-size",(11/k)+"px").attr("dy",-9/k).style("opacity",1);
+itDots.selectAll("text").style("font-size",(11/k)+"px").attr("dy",-9/k);
+itDots.selectAll("g.dot").style("opacity",d=>itActive()&&!itMatch(d)?.2:1);
+itback.style.display=curR?"block":"none";
 drawRegion()};
 document.getElementById("itreg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const dd=b.dataset;
 if(dd.back){backItaly();return}
