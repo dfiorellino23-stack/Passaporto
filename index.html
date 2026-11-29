@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a1a2e">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiUGFzc2Fwb3J0byBkaSBEYW5pIiwic2hvcnRfbmFtZSI6IlBhc3NhcG9ydG8iLCJzdGFydF91cmwiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzFhMWEyZSIsInRoZW1lX2NvbG9yIjoiIzFhMWEyZSJ9">
+<title>Passaporto di Dani</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f0f4f8;--card:#fff;--text:#1a202c;--dim:#718096;--accent:#2b6cb0;--green:#38a169;--yellow:#d69e2e;--coral:#e53e3e;--purple:#805ad5}
+html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+
+#login{display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#1a365d,#2b6cb0)}
+.lbox{background:#fff;border-radius:16px;padding:32px;max-width:340px;width:90%;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.lbox h2{font-size:24px;margin-bottom:4px}
+.lbox p{color:var(--dim);font-size:13px;margin-bottom:18px}
+.lbox input{width:100%;padding:11px;border-radius:8px;border:1px solid #cbd5e0;font-size:14px;outline:none;margin-bottom:10px;color:#1a202c}
+.lbox input:focus{border-color:var(--accent)}
+.lbox button{width:100%;padding:11px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.lbox label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim);margin:4px 0 8px;cursor:pointer}
+.lbox label input{width:auto;margin:0}
+#lerr{color:var(--coral);font-size:12px;margin-top:8px;display:none}
+
+#app{display:none;height:100%;flex-direction:column}
+
+#tabs{display:flex;background:#fff;border-bottom:1px solid #e2e8f0;flex-shrink:0}
+.tab{flex:1;padding:10px 4px;text-align:center;font-size:11px;font-weight:600;color:var(--dim);cursor:pointer;border-bottom:2px solid transparent;transition:.2s}
+.tab.act{color:var(--accent);border-bottom-color:var(--accent)}
+.tab span{display:block;font-size:18px;margin-bottom:2px}
+
+.page{display:none;flex:1;overflow-y:auto;padding:12px}
+.page.act{display:block}
+
+#stat{background:linear-gradient(135deg,#1a365d,#2b6cb0);color:#fff;border-radius:14px;padding:16px;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+#stat-circle{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;flex-shrink:0;position:relative}
+#stat-ring{position:absolute;top:-4px;left:-4px;width:70px;height:70px}
+#stat-info h3{font-size:16px;margin-bottom:2px}
+#stat-info p{font-size:12px;opacity:.8}
+
+.search{position:relative;margin-bottom:12px}
+.search input{width:100%;padding:10px 12px 10px 36px;border-radius:10px;border:1px solid #e2e8f0;font-size:14px;background:#fff;outline:none}
+.search input:focus{border-color:var(--accent)}
+.search::before{content:"🔍";position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px}
+
+.filters{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.fbtn{padding:6px 12px;border-radius:16px;font-size:12px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;font-weight:500;transition:.2s;color:var(--text)}
+.fbtn.act{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.ccard{background:#fff;border-radius:10px;padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:10px;cursor:pointer;border:1px solid #e2e8f0;transition:.15s}
+.ccard:active{background:#f7fafc}
+.cflag{font-size:28px;flex-shrink:0}
+.cinfo{flex:1;min-width:0}
+.cinfo h4{font-size:14px;margin-bottom:1px}
+.cinfo p{font-size:11px;color:var(--dim)}
+.cbadges{display:flex;gap:3px;flex-shrink:0}
+.cbadge{font-size:11px;padding:2px 6px;border-radius:8px;font-weight:600}
+.cbadge.vis{background:#c6f6d5;color:#22543d}
+.cbadge.fav{background:#fefcbf;color:#744210}
+.cbadge.plan{background:#fed7d7;color:#742a2a}
+.cbadge.sea{background:#bee3f8;color:#2a4365}
+
+#detail{display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:200;background:rgba(0,0,0,.4)}
+#dpanel{position:absolute;bottom:0;left:0;width:100%;background:#fff;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow-y:auto;animation:slideUp .25s}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+#dpanel h2{font-size:20px;margin-bottom:4px}
+#dpanel .dsub{font-size:13px;color:var(--dim);margin-bottom:14px}
+.drow{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.dbtn{padding:8px 16px;border-radius:10px;border:2px solid #e2e8f0;background:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.dbtn.on{border-color:currentColor}
+.dbtn.vis-on{color:var(--green);border-color:var(--green);background:#f0fff4}
+.dbtn.fav-on{color:var(--yellow);border-color:var(--yellow);background:#fffff0}
+.dbtn.plan-on{color:var(--coral);border-color:var(--coral);background:#fff5f5}
+.dmonths{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.dmon{padding:4px 10px;border-radius:8px;font-size:11px;font-weight:600;background:#edf2f7;color:var(--dim)}
+.dmon.best{background:#c6f6d5;color:#22543d}
+#dnotes{width:100%;padding:10px;border-radius:8px;border:1px solid #e2e8f0;font-size:13px;min-height:60px;resize:none;font-family:inherit;outline:none}
+#dnotes:focus{border-color:var(--accent)}
+
+.trip{background:#fff;border-radius:10px;padding:12px;margin-bottom:8px;border:1px solid #e2e8f0}
+.trip h4{font-size:14px;margin-bottom:2px}
+.trip p{font-size:12px;color:var(--dim)}
+.trip .tdel{font-size:11px;color:var(--coral);cursor:pointer;float:right}
+
+.ov{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:300;display:flex;align-items:center;justify-content:center;padding:10px}
+.pp{background:#fff;border-radius:14px;padding:18px;max-width:380px;width:100%;max-height:88vh;overflow-y:auto}
+.pp h3{margin-bottom:12px;color:var(--accent)}
+.pp input,.pp select{width:100%;padding:9px;border-radius:8px;border:1px solid #cbd5e0;font-size:14px;outline:none;margin-bottom:8px}
+.pp input:focus,.pp select:focus{border-color:var(--accent)}
+.pbr{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
+.pb{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600}
+.pb1{background:var(--accent);color:#fff}
+.pb2{background:#edf2f7;color:var(--text)}
+.pb3{background:var(--coral);color:#fff}
+</style>
+</head>
+<body>
+
+<div id="login">
+<div class="lbox">
+<h2>🧭 Passaporto di Dani</h2>
+<p>Accedi per continuare</p>
+<input type="email" id="lemail" placeholder="Email">
+<input type="password" id="lpass" placeholder="Password">
+<label><input type="checkbox" id="lrem" checked> Ricordami</label>
+<button onclick="doLogin()">Accedi</button>
+<div id="lerr"></div>
+</div>
+</div>
+
+<div id="app">
+<div id="tabs">
+<div class="tab act" data-p="explore" onclick="switchTab(this)"><span>🌍</span>Esplora</div>
+<div class="tab" data-p="when" onclick="switchTab(this)"><span>📅</span>Quando</div>
+<div class="tab" data-p="favs" onclick="switchTab(this)"><span>⭐</span>Preferiti</div>
+<div class="tab" data-p="plan" onclick="switchTab(this)"><span>✈️</span>2027</div>
+<div class="tab" data-p="settings" onclick="switchTab(this)"><span>⚙️</span>Altro</div>
+</div>
+
+<div class="page act" id="p-explore">
+<div id="stat">
+<div id="stat-circle"><svg id="stat-ring" viewBox="0 0 70 70"><circle cx="35" cy="35" r="31" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle id="stat-arc" cx="35" cy="35" r="31" fill="none" stroke="#48bb78" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 195" transform="rotate(-90 35 35)"/></svg><span id="stat-pct">0%</span></div>
+<div id="stat-info"><h3 id="stat-title">0 paesi visitati</h3><p id="stat-sub">su 195 paesi nel mondo</p></div>
+</div>
+<div class="search"><input type="text" id="searchbox" placeholder="Cerca un paese..." oninput="renderList()"></div>
+<div class="filters" id="cont-filters"></div>
+<div class="filters"><div class="fbtn" onclick="toggleFilter(this,'sea')">🌊 Mare</div><div class="fbtn" onclick="toggleFilter(this,'vis')">✅ Visitati</div><div class="fbtn" onclick="toggleFilter(this,'fav')">⭐ Preferiti</div><div class="fbtn" onclick="toggleFilter(this,'plan')">✈️ Piano</div></div>
+<div id="clist"></div>
+</div>
+
+<div class="page" id="p-when">
+<h3 style="margin-bottom:12px">📅 Dove andare in...</h3>
+<div class="filters" id="month-btns"></div>
+<div class="filters"><div class="fbtn act" id="sea-when" onclick="this.classList.toggle('act');renderWhen()">🌊 Solo mare</div></div>
+<div id="when-results"></div>
+</div>
+
+<div class="page" id="p-favs">
+<h3 style="margin-bottom:12px">⭐ I tuoi preferiti</h3>
+<div id="fav-list"></div>
+</div>
+
+<div class="page" id="p-plan">
+<h3 style="margin-bottom:12px">✈️ Viaggi 2027</h3>
+<div id="plan-list"></div>
+<button style="width:100%;padding:12px;border-radius:10px;border:2px dashed #cbd5e0;background:transparent;font-size:14px;color:var(--accent);cursor:pointer;font-weight:600;margin-top:8px" onclick="showAddTrip()">+ Aggiungi viaggio</button>
+</div>
+
+<div class="page" id="p-settings">
+<h3 style="margin-bottom:12px">⚙️ Impostazioni</h3>
+<button class="pb pb1" style="width:100%;margin-bottom:10px" onclick="exportData()">📥 Esporta backup</button>
+<button class="pb pb2" style="width:100%;margin-bottom:10px" onclick="document.getElementById('imp-file').click()">📤 Importa backup</button>
+<input type="file" id="imp-file" accept=".json" style="display:none" onchange="importData(this)">
+<button class="pb pb3" style="width:100%;margin-bottom:10px" onclick="doLogout()">🚪 Esci</button>
+<p style="font-size:11px;color:var(--dim);margin-top:20px;text-align:center">Passaporto di Dani v1.0<br>Dati salvati su Firebase</p>
+</div>
+</div>
+
+<div id="detail" onclick="if(event.target===this)closeDetail()">
+<div id="dpanel"></div>
+</div>
+
+<script>
+const C=[
+["🇮🇹","Italia","Europa",1,[5,6,7,8,9],7],["🇫🇷","Francia","Europa",1,[5,6,7,8,9],7],["🇪🇸","Spagna","Europa",1,[4,5,6,7,8,9,10],7],["🇵🇹","Portogallo","Europa",1,[4,5,6,7,8,9,10],5],["🇬🇷","Grecia","Europa",1,[5,6,7,8,9],7],["🇭🇷","Croazia","Europa",1,[5,6,7,8,9],5],["🇲🇹","Malta","Europa",1,[4,5,6,7,8,9,10,11],4],["🇨🇾","Cipro","Europa",1,[4,5,6,7,8,9,10],5],["🇹🇷","Turchia","Europa",1,[4,5,6,7,8,9,10],7],["🇬🇧","Regno Unito","Europa",0,[5,6,7,8],5],["🇩🇪","Germania","Europa",0,[5,6,7,8,9],5],["🇳🇱","Paesi Bassi","Europa",0,[4,5,6,7,8,9],3],["🇧🇪","Belgio","Europa",0,[5,6,7,8,9],3],["🇦🇹","Austria","Europa",0,[6,7,8,9,12,1,2],5],["🇨🇭","Svizzera","Europa",0,[6,7,8,9,12,1,2],5],["🇸🇪","Svezia","Europa",0,[6,7,8],5],["🇳🇴","Norvegia","Europa",0,[6,7,8,11,12,1,2],7],["🇫🇮","Finlandia","Europa",0,[6,7,8,12,1,2],5],["🇮🇸","Islanda","Europa",0,[6,7,8],7],["🇩🇰","Danimarca","Europa",0,[5,6,7,8],3],["🇮🇪","Irlanda","Europa",0,[5,6,7,8,9],5],["🇵🇱","Polonia","Europa",0,[5,6,7,8,9],5],["🇨🇿","Rep. Ceca","Europa",0,[4,5,6,7,8,9],3],["🇭🇺","Ungheria","Europa",0,[4,5,6,7,8,9],3],["🇷🇴","Romania","Europa",0,[5,6,7,8,9],5],["🇧🇬","Bulgaria","Europa",1,[6,7,8,9],5],["🇲🇪","Montenegro","Europa",1,[5,6,7,8,9],5],["🇦🇱","Albania","Europa",1,[5,6,7,8,9],5],["🇪🇪","Estonia","Europa",0,[5,6,7,8],3],["🇱🇻","Lettonia","Europa",0,[5,6,7,8],3],["🇱🇹","Lituania","Europa",0,[5,6,7,8],3],["🇸🇮","Slovenia","Europa",1,[5,6,7,8,9],3],["🇷🇸","Serbia","Europa",0,[5,6,7,8,9],3],["🇧🇦","Bosnia","Europa",0,[5,6,7,8,9],4],["🇲🇰","Macedonia del Nord","Europa",0,[5,6,7,8,9],3],["🇽🇰","Kosovo","Europa",0,[5,6,7,8,9],3],["🇱🇺","Lussemburgo","Europa",0,[5,6,7,8,9],2],["🇸🇰","Slovacchia","Europa",0,[5,6,7,8,9],3],
+["🇪🇬","Egitto","Africa",1,[10,11,12,1,2,3,4],7],["🇲🇦","Marocco","Africa",1,[3,4,5,10,11],7],["🇹🇳","Tunisia","Africa",1,[4,5,6,9,10],5],["🇿🇦","Sudafrica","Africa",1,[10,11,12,1,2,3],10],["🇰🇪","Kenya","Africa",1,[1,2,7,8,9,10],10],["🇹🇿","Tanzania","Africa",1,[6,7,8,9,10,1,2],10],["🇲🇺","Mauritius","Africa",1,[5,6,7,8,9,10,11],7],["🇸🇨","Seychelles","Africa",1,[4,5,10,11],7],["🇲🇬","Madagascar","Africa",1,[4,5,6,7,8,9,10],10],["🇨🇻","Capo Verde","Africa",1,[11,12,1,2,3,4,5,6],7],["🇸🇳","Senegal","Africa",1,[11,12,1,2,3,4],7],["🇬🇲","Gambia","Africa",1,[11,12,1,2,3],5],
+["🇯🇵","Giappone","Asia",1,[3,4,5,10,11],10],["🇹🇭","Thailandia","Asia",1,[11,12,1,2,3],10],["🇻🇳","Vietnam","Asia",1,[11,12,1,2,3,4],10],["🇰🇷","Corea del Sud","Asia",0,[3,4,5,9,10],7],["🇮🇩","Indonesia","Asia",1,[4,5,6,7,8,9,10],10],["🇵🇭","Filippine","Asia",1,[12,1,2,3,4,5],10],["🇲🇾","Malesia","Asia",1,[3,4,5,6,9,10],7],["🇱🇰","Sri Lanka","Asia",1,[12,1,2,3,4],10],["🇲🇻","Maldive","Asia",1,[11,12,1,2,3,4],5],["🇮🇳","India","Asia",1,[10,11,12,1,2,3],14],["🇦🇪","Emirati Arabi","Asia",1,[10,11,12,1,2,3],5],["🇴🇲","Oman","Asia",1,[10,11,12,1,2,3],5],["🇯🇴","Giordania","Asia",0,[3,4,5,10,11],5],["🇮🇱","Israele","Asia",1,[3,4,5,10,11],7],["🇨🇳","Cina","Asia",0,[3,4,5,9,10],14],["🇳🇵","Nepal","Asia",0,[3,4,5,10,11],10],["🇰🇭","Cambogia","Asia",0,[11,12,1,2,3],7],["🇲🇲","Myanmar","Asia",0,[11,12,1,2],10],["🇺🇿","Uzbekistan","Asia",0,[4,5,9,10],7],["🇬🇪","Georgia","Asia",0,[5,6,7,8,9,10],5],
+["🇺🇸","Stati Uniti","Nord e Centro America",1,[4,5,6,7,8,9,10],14],["🇨🇦","Canada","Nord e Centro America",0,[6,7,8,9],10],["🇲🇽","Messico","Nord e Centro America",1,[11,12,1,2,3,4],10],["🇨🇺","Cuba","Nord e Centro America",1,[11,12,1,2,3,4],7],["🇩🇴","Rep. Dominicana","Nord e Centro America",1,[12,1,2,3,4],7],["🇯🇲","Giamaica","Nord e Centro America",1,[12,1,2,3,4],7],["🇨🇷","Costa Rica","Nord e Centro America",1,[12,1,2,3,4],10],["🇵🇦","Panama","Nord e Centro America",1,[12,1,2,3,4],7],["🇬🇵","Guadalupa","Nord e Centro America",1,[12,1,2,3,4,5],7],["🇲🇶","Martinica","Nord e Centro America",1,[12,1,2,3,4,5],7],["🇦🇼","Aruba","Nord e Centro America",1,[1,2,3,4,5,6,7,8,9,10,11,12],5],["🇨🇼","Curaçao","Nord e Centro America",1,[1,2,3,4,5,6,7,8,9,10,11,12],5],["🇵🇷","Porto Rico","Nord e Centro America",1,[12,1,2,3,4],5],["🇧🇸","Bahamas","Nord e Centro America",1,[12,1,2,3,4],5],
+["🇧🇷","Brasile","Sud America",1,[5,6,7,8,9,10],14],["🇦🇷","Argentina","Sud America",0,[10,11,12,1,2,3],14],["🇨🇱","Cile","Sud America",1,[10,11,12,1,2,3],10],["🇵🇪","Perù","Sud America",1,[5,6,7,8,9],10],["🇨🇴","Colombia","Sud America",1,[12,1,2,3],10],["🇪🇨","Ecuador","Sud America",1,[6,7,8,9],7],["🇧🇴","Bolivia","Sud America",0,[5,6,7,8,9],7],["🇺🇾","Uruguay","Sud America",1,[12,1,2,3],5],
+["🇦🇺","Australia","Oceania",1,[10,11,12,1,2,3],14],["🇳🇿","Nuova Zelanda","Oceania",1,[11,12,1,2,3],10],["🇵🇫","Polinesia Francese","Oceania",1,[5,6,7,8,9,10],10],["🇫🇯","Fiji","Oceania",1,[5,6,7,8,9,10],7],["🇳🇨","Nuova Caledonia","Oceania",1,[9,10,11,12],7],
+["🇪🇸","Canarie","Europa",1,[1,2,3,4,5,10,11,12],5],["🇪🇸","Baleari","Europa",1,[5,6,7,8,9],5],["🇵🇹","Madeira","Europa",1,[1,2,3,4,5,6,7,8,9,10,11,12],5],["🇹🇿","Zanzibar","Africa",1,[6,7,8,9,10,1,2],7],["🇫🇷","Réunion","Africa",1,[5,6,7,8,9,10,11],7],["🇮🇩","Bali","Asia",1,[4,5,6,7,8,9,10],7],["🇯🇵","Okinawa","Asia",1,[4,5,6,10,11],5]
+];
+
+const CONTS=["Europa","Africa","Asia","Nord e Centro America","Sud America","Oceania"];
+const MESI=["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"];
+
+let userData={countries:{},trips:[]};
+let filters={cont:null,sea:false,vis:false,fav:false,plan:false};
+let selMonth=null;
+let firebaseReady=false,dbRef=null,authReady=false,currentUid=null;
+
+function initFirebase(){
+  const s1=document.createElement("script");
+  s1.src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js";
+  s1.onload=()=>{
+    const s2=document.createElement("script");
+    s2.src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js";
+    s2.onload=()=>{
+      const s3=document.createElement("script");
+      s3.src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js";
+      s3.onload=()=>{
+        try{
+          firebase.initializeApp({apiKey:"AIzaSyBc-Xw957LD1T0t3ypSFH2-HM3EMN5oMKs",authDomain:"calendario-fc28a.firebaseapp.com",databaseURL:"https://calendario-fc28a-default-rtdb.europe-west1.firebasedatabase.app",projectId:"calendario-fc28a"});
+          firebaseReady=true;authReady=true;
+          firebase.auth().onAuthStateChanged(user=>{
+            if(user){currentUid=user.uid;loadData();showApp()}else showLogin()
+          });
+        }catch(e){showLogin()}
+      };s3.onerror=()=>showLogin();document.head.appendChild(s3);
+    };s2.onerror=()=>showLogin();document.head.appendChild(s2);
+  };s1.onerror=()=>showLogin();document.head.appendChild(s1);
+}
+
+function loadData(){
+  if(!firebaseReady||!currentUid)return;
+  dbRef=firebase.database().ref("passaporto/"+currentUid);
+  dbRef.on("value",snap=>{userData=snap.val()||{countries:{},trips:[]};if(!userData.countries)userData.countries={};if(!userData.trips)userData.trips=[];renderAll()});
+}
+function saveData(){if(dbRef)dbRef.set(userData)}
+
+function showLogin(){document.getElementById("login").style.display="flex";document.getElementById("app").style.display="none"}
+function showApp(){document.getElementById("login").style.display="none";document.getElementById("app").style.display="flex";buildUI();renderAll()}
+
+window.doLogin=function(){
+  const e=document.getElementById("lemail").value.trim(),p=document.getElementById("lpass").value,err=document.getElementById("lerr");
+  err.style.display="none";
+  if(!e||!p){err.textContent="Inserisci email e password";err.style.display="block";return}
+  if(!authReady){err.textContent="Caricamento...";err.style.display="block";return}
+  const rem=document.getElementById("lrem").checked;
+  firebase.auth().setPersistence(rem?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION)
+  .then(()=>firebase.auth().signInWithEmailAndPassword(e,p)).then(()=>showApp())
+  .catch(er=>{err.textContent=er.code.includes("credential")?"Email o password errati":"Errore di accesso";err.style.display="block"});
+}
+window.doLogout=function(){if(firebaseReady)firebase.auth().signOut();showLogin()}
+document.getElementById("lpass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()});
+document.getElementById("lemail").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("lpass").focus()});
+initFirebase();
+
+function buildUI(){
+  document.getElementById("cont-filters").innerHTML=CONTS.map(c=>`<div class="fbtn" onclick="toggleCont(this,'${c}')">${c}</div>`).join("");
+  document.getElementById("month-btns").innerHTML=MESI.map((m,i)=>`<div class="fbtn" data-m="${i}" onclick="pickMonth(this,${i})">${m}</div>`).join("");
+}
+
+function renderAll(){renderStat();renderList();renderFavs();renderPlan();renderWhen()}
+
+function renderStat(){
+  const vis=new Set();Object.entries(userData.countries).forEach(([k,v])=>{if(v.vis)vis.add(k)});
+  const n=vis.size,pct=Math.round(n/195*100);
+  document.getElementById("stat-pct").textContent=pct+"%";
+  document.getElementById("stat-title").textContent=n+" paes"+(n===1?"e":"i")+" visitat"+(n===1?"o":"i");
+  document.getElementById("stat-arc").setAttribute("stroke-dasharray",`${pct/100*195} 195`);
+}
+
+function renderList(){
+  const q=document.getElementById("searchbox").value.toLowerCase();
+  let list=C.filter(c=>{
+    if(q&&!c[1].toLowerCase().includes(q))return false;
+    if(filters.cont&&c[2]!==filters.cont)return false;
+    const ud=userData.countries[c[1]]||{};
+    if(filters.sea&&!c[3])return false;
+    if(filters.vis&&!ud.vis)return false;
+    if(filters.fav&&!ud.fav)return false;
+    if(filters.plan&&!ud.plan)return false;
+    return true;
+  });
+  document.getElementById("clist").innerHTML=list.map(c=>{
+    const ud=userData.countries[c[1]]||{};
+    let badges="";
+    if(ud.vis)badges+=`<span class="cbadge vis">✅</span>`;
+    if(ud.fav)badges+=`<span class="cbadge fav">⭐</span>`;
+    if(ud.plan)badges+=`<span class="cbadge plan">✈️</span>`;
+    if(c[3])badges+=`<span class="cbadge sea">🌊</span>`;
+    return`<div class="ccard" onclick="openDetail('${c[1]}')"><div class="cflag">${c[0]}</div><div class="cinfo"><h4>${c[1]}</h4><p>${c[2]} · ${c[5]} gg · ${c[4].map(m=>MESI[m]).join(", ")}</p></div><div class="cbadges">${badges}</div></div>`;
+  }).join("")||`<p style="text-align:center;color:var(--dim);padding:20px">Nessun risultato</p>`;
+}
+
+function renderFavs(){
+  const favs=C.filter(c=>(userData.countries[c[1]]||{}).fav);
+  document.getElementById("fav-list").innerHTML=favs.length?favs.map(c=>{
+    const ud=userData.countries[c[1]]||{};
+    return`<div class="ccard" onclick="openDetail('${c[1]}')"><div class="cflag">${c[0]}</div><div class="cinfo"><h4>${c[1]}${ud.vis?" ✅":""}</h4><p>${ud.notes||"Nessun appunto"}</p></div></div>`;
+  }).join(""):`<p style="text-align:center;color:var(--dim);padding:40px">Nessun preferito ancora.<br>Tocca ⭐ su un paese per aggiungerlo!</p>`;
+}
+
+function renderWhen(){
+  const el=document.getElementById("when-results");
+  if(selMonth===null){el.innerHTML=`<p style="text-align:center;color:var(--dim);padding:20px">Scegli un mese per vedere i suggerimenti</p>`;return}
+  const soloMare=document.getElementById("sea-when").classList.contains("act");
+  let list=C.filter(c=>{if(soloMare&&!c[3])return false;return c[4].includes(selMonth)});
+  list.sort((a,b)=>{const ua=userData.countries[a[1]]||{},ub=userData.countries[b[1]]||{};if(ua.fav&&!ub.fav)return -1;if(!ua.fav&&ub.fav)return 1;if(a[3]&&!b[3])return -1;if(!a[3]&&b[3])return 1;return 0});
+  el.innerHTML=list.length?list.map((c,i)=>{
+    const ud=userData.countries[c[1]]||{};
+    let tags=[];if(c[3])tags.push("🌊 Mare");if(ud.fav)tags.push("⭐ Preferito");tags.push(c[5]+" gg");
+    return`<div class="ccard" onclick="openDetail('${c[1]}')"><div class="cflag">${c[0]}</div><div class="cinfo"><h4>${i+1}. ${c[1]}</h4><p>${tags.join(" · ")}</p></div></div>`;
+  }).join(""):`<p style="text-align:center;color:var(--dim);padding:20px">Nessun paese trovato</p>`;
+}
+
+function renderPlan(){
+  const trips=userData.trips||[];
+  document.getElementById("plan-list").innerHTML=trips.length?trips.map((t,i)=>`<div class="trip"><span class="tdel" onclick="delTrip(${i})">✕ Elimina</span><h4>${t.dest||"Da decidere"}</h4><p>${t.when||"Date da decidere"} · ${t.days||"?"} giorni${t.with?" · Con: "+t.with:""}</p>${t.notes?`<p style="font-size:11px;color:var(--dim);margin-top:4px">${t.notes}</p>`:""}</div>`).join(""):`<p style="text-align:center;color:var(--dim);padding:20px">Nessun viaggio pianificato</p>`;
+}
+
+window.openDetail=function(name){
+  const c=C.find(x=>x[1]===name);if(!c)return;
+  const ud=userData.countries[name]||{};
+  document.getElementById("dpanel").innerHTML=`<h2>${c[0]} ${c[1]}</h2>
+  <div class="dsub">${c[2]} · ${c[3]?"🌊 Mare":"🏔 No mare"} · ${c[5]} giorni consigliati</div>
+  <div style="font-size:12px;color:var(--dim);margin-bottom:4px">Mesi migliori:</div>
+  <div class="dmonths">${MESI.map((m,i)=>`<div class="dmon${c[4].includes(i)?" best":""}">${m}</div>`).join("")}</div>
+  <div class="drow">
+  <div class="dbtn ${ud.vis?"vis-on":""}" onclick="toggleStatus('${name}','vis',this)">✅ Visitato</div>
+  <div class="dbtn ${ud.fav?"fav-on":""}" onclick="toggleStatus('${name}','fav',this)">⭐ Preferito</div>
+  <div class="dbtn ${ud.plan?"plan-on":""}" onclick="toggleStatus('${name}','plan',this)">✈️ Piano 2027</div>
+  </div>
+  <div style="font-size:12px;color:var(--dim);margin-bottom:4px">Appunti:</div>
+  <textarea id="dnotes" placeholder="Scrivi appunti su questo paese...">${ud.notes||""}</textarea>
+  <div class="pbr"><button class="pb pb2" onclick="closeDetail()">Chiudi</button><button class="pb pb1" onclick="saveNotes('${name}')">Salva</button></div>`;
+  document.getElementById("detail").style.display="block";
+}
+window.closeDetail=function(){document.getElementById("detail").style.display="none"}
+window.toggleStatus=function(name,key,el){if(!userData.countries[name])userData.countries[name]={};userData.countries[name][key]=!userData.countries[name][key];el.classList.toggle(key+"-on");saveData()}
+window.saveNotes=function(name){if(!userData.countries[name])userData.countries[name]={};userData.countries[name].notes=document.getElementById("dnotes").value;saveData();closeDetail();renderAll()}
+
+window.toggleCont=function(el,c){if(filters.cont===c){filters.cont=null;el.classList.remove("act")}else{document.querySelectorAll("#cont-filters .fbtn").forEach(e=>e.classList.remove("act"));filters.cont=c;el.classList.add("act")}renderList()}
+window.toggleFilter=function(el,key){filters[key]=!filters[key];el.classList.toggle("act");renderList()}
+window.pickMonth=function(el,m){document.querySelectorAll("#month-btns .fbtn").forEach(e=>e.classList.remove("act"));if(selMonth===m){selMonth=null}else{selMonth=m;el.classList.add("act")}renderWhen()}
+window.switchTab=function(el){document.querySelectorAll(".tab").forEach(t=>t.classList.remove("act"));document.querySelectorAll(".page").forEach(p=>p.classList.remove("act"));el.classList.add("act");document.getElementById("p-"+el.dataset.p).classList.add("act")}
+
+window.showAddTrip=function(){
+  const ov=document.createElement("div");ov.className="ov";ov.id="trip-ov";
+  ov.onclick=e=>{if(e.target===ov)ov.remove()};
+  ov.innerHTML=`<div class="pp"><h3>✈️ Nuovo viaggio</h3>
+  <input type="text" id="t-dest" placeholder="Destinazione (es: Estonia, Lettonia, Lituania)">
+  <input type="text" id="t-when" placeholder="Quando (es: 7-11 Gennaio)">
+  <input type="number" id="t-days" placeholder="Giorni" min="1">
+  <input type="text" id="t-with" placeholder="Con chi?">
+  <textarea id="t-notes" style="width:100%;padding:9px;border-radius:8px;border:1px solid #cbd5e0;font-size:13px;min-height:50px;resize:none;outline:none;font-family:inherit" placeholder="Note..."></textarea>
+  <div class="pbr"><button class="pb pb2" onclick="this.closest('.ov').remove()">Annulla</button><button class="pb pb1" onclick="addTrip()">Aggiungi</button></div></div>`;
+  document.body.appendChild(ov);
+}
+window.addTrip=function(){
+  const t={dest:document.getElementById("t-dest").value,when:document.getElementById("t-when").value,days:document.getElementById("t-days").value,with:document.getElementById("t-with").value,notes:document.getElementById("t-notes").value};
+  if(!userData.trips)userData.trips=[];userData.trips.push(t);saveData();
+  document.getElementById("trip-ov").remove();renderPlan();
+}
+window.delTrip=function(i){userData.trips.splice(i,1);saveData();renderPlan()}
+
+window.exportData=function(){
+  const blob=new Blob([JSON.stringify(userData,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="passaporto-backup.json";a.click();
+}
+window.importData=function(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();r.onload=e=>{try{userData=JSON.parse(e.target.result);saveData();renderAll();alert("Backup importato!")}catch(er){alert("File non valido")}};r.readAsText(f);
+}
+</script>
+</body>
+</html>
