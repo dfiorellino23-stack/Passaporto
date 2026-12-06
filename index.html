@@ -114,7 +114,7 @@ a.chip{text-decoration:none;color:var(--ink)}
 .day.blk{background:var(--coralS);color:var(--coral);text-decoration:line-through}
 .day em{position:absolute;left:3px;right:3px;bottom:3px;height:5px;background:var(--tc);border-radius:3px}.day em+small,.day span{position:relative}
 .day:has(em){background:color-mix(in srgb,var(--tc) 18%,var(--bg))}
-.day small{position:absolute;top:1px;left:2px;right:2px;font-size:7.5px;color:var(--tc);white-space:nowrap;overflow:hidden;font-weight:800}
+.day small.tfl{font-size:11px;top:0;left:1px;right:auto}.day small{position:absolute;top:1px;left:2px;right:2px;font-size:7.5px;color:var(--tc);white-space:nowrap;overflow:hidden;font-weight:800}
 .day.sel{outline:2.5px solid var(--ink);outline-offset:-2px}
 .day .fam{position:absolute;top:0;right:3px;color:var(--sun);font-size:14px}
 .trip2{border-left:5px solid var(--tc);background:var(--card);border-radius:14px;padding:10px 12px;margin-top:8px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -140,7 +140,7 @@ a.chip{text-decoration:none;color:var(--ink)}
 .yov{display:flex;flex-direction:column;gap:3px;margin-top:8px}.yrow{display:flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:2px 0;color:var(--ink)}
 .yrow span{width:30px;font-size:11.5px;font-weight:700;text-align:left}.yrow div{flex:1;display:grid;grid-template-columns:repeat(31,1fr);gap:1px}
 .yrow i{height:12px;border-radius:2px;background:var(--bg);display:block}.yrow i.w{background:var(--line)}.yrow i.h{background:var(--coralS)}.yrow i.b{background:var(--coral)}
-.day .evd{position:absolute;top:0;left:2px;font-size:9px}.mnotes{margin-top:10px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;background:var(--bg);border-radius:12px;padding:8px 10px}
+.day .evd{position:absolute;top:0;left:2px;font-size:9px}.mtrip{border-left:4px solid var(--tc);padding-left:6px;font-weight:600}.mnotes{margin-top:10px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;background:var(--bg);border-radius:12px;padding:8px 10px}
 .golist{position:absolute;left:10px;bottom:10px;border:0;background:var(--ink);color:var(--bg);border-radius:14px;padding:9px 13px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .provs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 14px}.pchip{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:6px 11px;font-weight:600;font-size:13px;cursor:pointer;color:var(--ink)}.pchip.on{background:var(--sea);color:#fff;border-color:var(--sea)}
 .dcount{text-align:center;font-size:13px;color:var(--soft);margin-top:10px;font-weight:600}
@@ -152,6 +152,7 @@ a.chip{text-decoration:none;color:var(--ink)}
 .optc{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:18px;background:var(--bg)}.optc .chip{border:0;background:none}.optc.fam{background:var(--sunS);border-color:var(--sun)}.ox{border:0;background:none;color:var(--soft);cursor:pointer;padding:0 9px 0 2px;font-size:13px}
 .sm.armed{background:var(--coral);color:#fff}
 .itl{background:var(--bg);border-radius:14px;padding:10px 12px}.istop{display:flex;gap:10px;align-items:flex-start}.istop b{font-size:14.5px}.idot{width:12px;height:12px;border-radius:50%;background:var(--sea);margin-top:4px;flex:none}.idays{display:inline-block;margin-left:8px;background:var(--seaS);color:var(--sea);border-radius:8px;padding:1px 7px;font-size:12px;font-weight:700}.ilink{width:2px;height:14px;background:var(--line);margin:2px 0 2px 5px}
+details.reg summary{gap:8px}.rbody{padding:0 14px 14px}
 .zr{display:flex;align-items:center;gap:6px}.pv,.pf,.px{width:32px;height:32px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:800;color:var(--soft)}.pv.on{background:var(--sea);border-color:var(--sea);color:#fff}.pf.on{background:var(--sun);border-color:var(--sun);color:#1b2b3a}.px{border:0;background:none}
 .addp{display:flex;gap:6px;flex-wrap:wrap}.addp input{flex:1;min-width:150px}
 .zones{display:flex;flex-direction:column;gap:6px}.zone{background:var(--bg);border-radius:12px;padding:8px 11px;border:1.5px solid transparent}.zone.hit{border-color:var(--sea)}.zone b{font-size:14px}.zone .zm{font-size:12px;color:var(--soft)}
@@ -297,7 +298,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <section class="view" id="v-ita">
 <div class="sum" id="itahead"></div>
-<div class="mapwrap itwrap"><svg id="itmap"></svg><button class="golist" id="goProv">📋 Lista province ↓</button><button class="itback" id="itback">← Tutta l'Italia</button></div>
+<div class="mapwrap itwrap"><svg id="itmap"></svg><button class="golist" id="goProv">📋 Lista regioni ↓</button><button class="itback" id="itback">← Tutta l'Italia</button></div>
 <div class="monthbar"><div class="mchips" id="itm" style="margin-top:0"></div><div class="fchips" id="itt"></div></div>
 <div id="itreg"></div><div id="itpicks"></div><div id="itprov"></div>
 </section>
@@ -633,7 +634,7 @@ itm.innerHTML=`<button class="mchip on" data-m="0">Tutto l'anno</button>`+M.map(
 itt.innerHTML=TYPES.map(([k,l])=>`<button class="fchip" data-t="${k}">${l}</button>`).join("");
 itm.onclick=e=>{const b=e.target.closest(".mchip");if(!b)return;ITM=+b.dataset.m;itm.querySelectorAll(".mchip").forEach(x=>x.classList.toggle("on",x===b));ita()};
 itt.onclick=e=>{const b=e.target.closest(".fchip");if(!b)return;const k=b.dataset.t;ITF.has(k)?ITF.delete(k):ITF.add(k);b.classList.toggle("on");ita()}}
-function regState(r){const ps=ITP.filter(p=>p.r===r).concat(myPlaces("Italia").filter(([n,p])=>p.r===r).map(([n])=>({n})));const v=!!S.rv[r]||ps.some(p=>P("Italia",p.n).v);const fv=ps.some(p=>P("Italia",p.n).f);return{v,fv}}
+function regState(r){const ps=ITP.filter(p=>p.r===r).concat(myPlaces("Italia").filter(([n,p])=>p.r===r).map(([n])=>({n})));const v=!!S.rv[r]||ps.some(p=>P("Italia",p.n).v)||(typeof PROV!=="undefined"&&(PROV[r]||[]).some(x=>S.prv[x]));const fv=ps.some(p=>P("Italia",p.n).f);return{v,fv}}
 var ita=function(){if(!itSvg)return;
 itPaths.attr("fill",f=>{const r=regName(f),st=regState(r);if(itActive()&&!ITP.some(p=>p.r===r&&itMatch(p)&&!P("Italia",p.n).v))return"var(--land)";return st.v?"var(--sea)":st.fv?"var(--sun)":"var(--landC)"}).classed("glow",f=>itActive()&&ITP.some(p=>p.r===regName(f)&&itMatch(p)&&!P("Italia",p.n).v));
 const rv=REG.filter(r=>regState(r).v).length,pv=nPV("Italia");
@@ -672,9 +673,9 @@ ${addBox("Italia",[],r)}<div class="mt" style="color:var(--soft);font-size:12px;
 /* regione: zoom + comuni */
 function openRegion(r){curR=r;if(!document.getElementById("v-ita").classList.contains("on"))tab("ita");const f=itFS.find(x=>regName(x)===r);if(f){const[[x0,y0],[x1,y1]]=itPA.bounds(f);const k=Math.min(30,.85/Math.max((x1-x0)/600,(y1-y0)/700));itSvg.transition().duration(800).call(itZ.transform,d3.zoomIdentity.translate(300,350).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2))}ita()}
 itback.onclick=()=>backItaly();
-goProv.onclick=()=>{const t=document.getElementById("itprov");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})};
+goProv.onclick=()=>{const t=curR?document.querySelector(`#itprov details[data-r="${CSS.escape(curR)}"]`):document.getElementById("itprov");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})};
 function backItaly(){curR=null;itSvg.transition().duration(700).call(itZ.transform,d3.zoomIdentity);ita()}
-function drawRegion(){const box=document.getElementById("itreg");if(!curR){box.innerHTML="";return}const r=curR;const ps=ITP.filter(p=>p.r===r).sort((a,b)=>itActive()?(itMatch(b)-itMatch(a)):0);const mine=myPlaces("Italia").filter(([n,p])=>p.r===r);
+function drawRegion(){const box=document.getElementById("itreg");box.innerHTML="";const gp=document.getElementById("goProv");if(gp)gp.textContent=curR?`📋 ${curR} ↓`:"📋 Lista regioni ↓";if(curR){OPENR=curR;provDraw()}return;if(!curR){box.innerHTML="";return}const r=curR;const ps=ITP.filter(p=>p.r===r).sort((a,b)=>itActive()?(itMatch(b)-itMatch(a)):0);const mine=myPlaces("Italia").filter(([n,p])=>p.r===r);
 const nv=ps.filter(p=>P("Italia",p.n).v).length+mine.filter(([n,p])=>p.v).length;
 box.innerHTML=`<div class="regp"><div class="regh"><button class="sm" data-back="1">← Italia</button><h2>${esc(r)}</h2><span class="mt" style="color:var(--soft)">${nv} visti</span></div>
 <div class="acts" style="grid-template-columns:1fr;margin:8px 0"><button class="act v ${regState(r).v?"on":""}" data-rv="1"><b>✓</b>${regState(r).v?"Regione visitata":"Ho visitato la regione"}</button></div>
@@ -878,16 +879,17 @@ if(d.lcost!==undefined){if(+d.lcost)l.maxCost=+d.lcost;else delete l.maxCost}els
 iFind.addEventListener("change",e=>{if(e.target.dataset.lfr){const v=e.target.value;if(v==="")delete LR().fr;else LR().fr=+v;persist();return}const k=e.target.dataset.lfh;if(k===undefined)return;const l=LR();const v=e.target.value;if(v==="")l.fh[k]=99;else l.fh[k]=+v;persist()});
 function lrDraw(){const el=document.getElementById("lrBox");if(!el)return;const dt=el.querySelector("details");const open=dt&&dt.open;el.innerHTML=learnBox();if(open)el.querySelector("details").open=true}
 /* ---------- ispirazioni salvate ---------- */
-let ITAB="find";
+let ITAB="find",ITCLR=0;
 function iTabs(){lrDraw();const n=Object.keys(S.ins||{}).length;iTab.innerHTML=`<button class="${ITAB==="find"?"on":""}" data-it="find">✨ Scopri</button><button class="${ITAB==="saved"?"on":""}" data-it="saved">💡 Idee di viaggio (${n})</button>`;
 iFind.style.display=ITAB==="find"?"":"none";iSaved.style.display=ITAB==="saved"?"":"none";if(ITAB==="saved")iSav()}
 function iSav(){const l=Object.entries(S.ins||{}).sort((a,b)=>b[1]-a[1]).map(([n])=>byName[n]).filter(Boolean);
-iSaved.innerHTML=l.length?`<p class="hint" style="margin-top:0">Le tue idee di viaggio: le trovi anche nella pagina Viaggi, da lì le metti in calendario.</p><div class="pk">${l.map(c=>{const fl=flight(c),lv=COSTL[c.n]||2;return `<div class="pick icard"><button class="iopen" data-op="${esc(c.n)}"><span class="flag">${c.fl}</span><div><h4>${esc(c.n)}</h4><div class="mt" style="font-size:12.5px;color:var(--soft)">${esc(c.ct)} · meglio ${best(c)} · ${c.d}+ gg · ${COSTT[lv].split(" · ")[0]}${fl?" · ✈️ "+fl.h.replace("circa ",""):""}</div></div></button>
+iSaved.innerHTML=l.length?`<div style="text-align:right">${ITCLR?`<button class="sm armed" data-sclryes="1">Sì, cancella tutte</button> <button class="sm" data-sclrno="1">Annulla</button>`:`<button class="sm del" data-sclr="1">🗑️ Svuota tutte</button>`}</div><p class="hint" style="margin-top:0">Le tue idee di viaggio: le trovi anche nella pagina Viaggi, da lì le metti in calendario.</p><div class="pk">${l.map(c=>{const fl=flight(c),lv=COSTL[c.n]||2;return `<div class="pick icard"><button class="iopen" data-op="${esc(c.n)}"><span class="flag">${c.fl}</span><div><h4>${esc(c.n)}</h4><div class="mt" style="font-size:12.5px;color:var(--soft)">${esc(c.ct)} · meglio ${best(c)} · ${c.d}+ gg · ${COSTT[lv].split(" · ")[0]}${fl?" · ✈️ "+fl.h.replace("circa ",""):""}</div></div></button>
 <div class="iact"><button class="sm" data-op="${esc(c.n)}">Dettagli</button><button class="sm ${S.f[c.n]?"on":""}" data-sf="${esc(c.n)}">${S.f[c.n]?"★ Nei preferiti":"★ Metti nei preferiti"}</button><button class="sm" data-splan="${esc(c.n)}">🗓️ Pianifica</button><button class="sm del" data-srm="${esc(c.n)}">Rimuovi</button></div></div>`}).join("")}</div>`:'<p class="empty">Nessuna ispirazione salvata.<br>In "Scopri" scorri a destra le carte che ti piacciono.</p>'}
 iTab.onclick=e=>{const b=e.target.closest("button");if(!b)return;ITAB=b.dataset.it;iTabs()};
 iSaved.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
 if(d.splan){planFor(d.splan);return}
-if(d.sf){S.f[d.sf]=!S.f[d.sf];if(!S.f[d.sf])delete S.f[d.sf];persist();render()}else if(d.srm){delete S.ins[d.srm];persist()}else if(d.op){openSheet(d.op);return}iTabs()});
+if(d.sclr){ITCLR=1;iSav();return}if(d.sclrno){ITCLR=0;iSav();return}if(d.sclryes){S.ins={};ITCLR=0;persist();iTabs();toast("Idee cancellate");return}
+if(d.sf){S.f[d.sf]=!S.f[d.sf];if(!S.f[d.sf])delete S.f[d.sf];persist();render()}else if(d.srm){delete S.ins[d.srm];persist();toast("Idea rimossa")}else if(d.op){openSheet(d.op);return}iTabs()});
 
 /* ---------- nuovo calendario viaggi ---------- */
 const CM={sel:[],hide:new Set(),where:"estero",year:2027,mode:"plan",s:null,e:null,pc:null,types:new Set(),onlyNew:true,more:false};let CTAB="cal";
@@ -912,7 +914,7 @@ function cal2(){if(!document.getElementById("c2"))return;migrate();
 cTab.innerHTML=`<button class="${CTAB==="cal"?"on":""}" data-ct="cal">🗓️ Calendario</button><button class="${CTAB==="ideas"?"on":""}" data-ct="ideas">💡 Idee (${Object.keys(S.ins).length})</button>`;
 if(CTAB==="ideas"){const l=Object.entries(S.ins).sort((a,b)=>b[1]-a[1]).map(([n])=>n);
 c2.innerHTML=`<div class="monthbar" style="margin-top:0"><div class="addp"><input type="text" id="newIdea" list="allc" placeholder="Aggiungi un'idea: un paese o un viaggio tuo (es. Baltiche con amiche)"><button class="btn" data-addidea="1">Aggiungi</button></div></div>
-${l.length?`<div class="pk" style="margin-top:10px">${l.map(n=>{const c=byName[n];return `<div class="pick icard"><div class="iopen" ${c?`data-op="${esc(n)}"`:""} style="cursor:${c?"pointer":"default"}"><span class="flag">${c?c.fl:"💡"}</span><div><h4>${esc(n)}</h4><div class="mt" style="font-size:12.5px;color:var(--soft)">${c?`meglio ${best(c)} · ${c.d}+ gg · ${COSTT[COSTL[c.n]||2].split(" · ")[0]}`:"Idea tua"}</div>${(S.tr||[]).some(t=>parts(t.n).includes(n))?'<div class="mt" style="font-size:12.5px;color:var(--sea)">🗓️ Già in calendario</div>':""}</div></div><div class="iact"><button class="sm" data-pidea="${esc(n)}">🗓️ Pianifica</button><button class="sm del" data-ridea="${esc(n)}">Rimuovi</button></div></div>`}).join("")}</div>`:'<p class="empty">Nessuna idea ancora.<br>Salvale da Ispirami, dalla scheda di un paese o scrivile qui sopra.</p>'}`;return}
+${l.length?`<div style="text-align:right;margin-top:8px">${CM.clr?`<button class="sm armed" data-clryes="1">Sì, cancella tutte</button> <button class="sm" data-clrno="1">Annulla</button>`:`<button class="sm del" data-clr="1">🗑️ Svuota tutte le idee</button>`}</div><div class="pk" style="margin-top:10px">${l.map(n=>{const c=byName[n];return `<div class="pick icard"><div class="iopen" ${c?`data-op="${esc(n)}"`:""} style="cursor:${c?"pointer":"default"}"><span class="flag">${c?c.fl:"💡"}</span><div><h4>${esc(n)}</h4><div class="mt" style="font-size:12.5px;color:var(--soft)">${c?`meglio ${best(c)} · ${c.d}+ gg · ${COSTT[COSTL[c.n]||2].split(" · ")[0]}`:"Idea tua"}</div>${(S.tr||[]).some(t=>parts(t.n).includes(n))?'<div class="mt" style="font-size:12.5px;color:var(--sea)">🗓️ Già in calendario</div>':""}</div></div><div class="iact"><button class="sm" data-pidea="${esc(n)}">🗓️ Pianifica</button><button class="sm del" data-ridea="${esc(n)}">Rimuovi</button></div></div>`}).join("")}</div>`:'<p class="empty">Nessuna idea ancora.<br>Salvale da Ispirami, dalla scheda di un paese o scrivile qui sopra.</p>'}`;return}
 const dm=dayMap(),Y=CM.year;if(CM.mon===undefined){const n=new Date();CM.mon=n.getFullYear()===Y?n.getMonth():0}
 const HY=holSet(Y);let fer=0;(S.tr||[]).forEach(t=>{if(t.s&&t.s.startsWith(Y+""))fer+=tFer(t)});const B=S.fb[Y]||{};const hpd=+B.hpd||8,tot=(+B.d||0)+(+B.h||0)/hpd,alt=+B.a||0,left=tot-fer-alt;const r1=x=>Math.round(x*10)/10;
 let h=`<div class="sum"><div><b>${r1(tot)}</b><span>ferie ${Y}</span></div><div class="hrs"><b>${B.h?r1(B.h/hpd):0} gg</b><span>${B.h?B.h+" ore":"ore"} in giorni</span></div><div><b>${fer}</b><span>usate nei viaggi</span></div><div><b>${r1(alt)}</b><span>altre ferie</span></div><div class="${left<0?"neg":""}"><b>${r1(left)}</b><span>rimaste</span></div></div>
@@ -936,7 +938,7 @@ const today=isoD(new Date());
 for(let d=1;d<=nd;d++){const dt=new Date(Y,m,d),k=isoD(dt),ti=dm[k],t=ti!==undefined?S.tr[ti]:null;const cls=["day"];if(dt.getDay()%6===0)cls.push("we");if(HY.has(key(dt)))cls.push("hol");if(S.blk[k])cls.push("blk");if(k===today)cls.push("tod");
 const inSel=CM.s&&(CM.e?k>=CM.s&&k<=CM.e:k===CM.s);if(inSel)cls.push("sel");const fam=famOf(dt);
 const ev=(S.ev||{})[k],bw=typeof S.blk[k]==="string"?S.blk[k]:"";if(ev)cls.push("hasev");
-h+=`<button class="${cls.join(" ")}" data-day="${k}" ${t?`style="--tc:${TCOL[ti%TCOL.length]}"`:""} title="${esc([fam,HX()[key(dt)],ev,bw].filter(Boolean).join(" · "))}"><span>${d}</span>${ev?"<b class='evd'>📌</b>":""}${t?`<em></em>`:""}${t&&(k===t.s||d===1)?`<small>${esc((t.opts?"🤔 "+t.opts.length+" opz.":t.n.split(",")[0]).slice(0,12))}</small>`:""}${fam?"<b class='fam'>•</b>":""}</button>`}
+h+=`<button class="${cls.join(" ")}" data-day="${k}" ${t?`style="--tc:${TCOL[ti%TCOL.length]}"`:""} title="${esc([fam,HX()[key(dt)],ev,bw].filter(Boolean).join(" · "))}"><span>${d}</span>${ev?"<b class='evd'>📌</b>":""}${t?`<em></em>`:""}${t&&(k===t.s||d===1)?`<small class="tfl">${t.opts?"🤔":(byName[parts(t.n)[0]]||{}).fl||"✈️"}</small>`:""}${fam?"<b class='fam'>•</b>":""}</button>`}
 h+=`</div><div class="legend" style="margin:8px 2px 0"><span><i style="background:var(--sea)"></i>Viaggio</span><span><i style="background:var(--coralS);border:1px solid var(--coral)"></i>Giorno no</span><span><i style="background:var(--seaS);border:1px solid var(--sea)"></i>Weekend e festivi: niente ferie</span><span><b style="color:var(--sun)">•</b> Famiglia</span><span>📌 Evento</span></div>${monNotes(Y,m)}</div>`;
 // ponti intelligenti
 const br=bridges(Y);const mm2=String(m+1).padStart(2,"0");
@@ -946,18 +948,18 @@ h+=`<details class="monthbar" style="margin-top:10px"><summary><b>🗓️ Tutto 
 const trs=(S.tr||[]).map((t,i)=>({t,i})).sort((a,b)=>(a.t.s||"9").localeCompare(b.t.s||"9"));
 h+=`<div class="lbl" style="margin-top:16px">I tuoi viaggi</div>${trs.length?trs.map(({t,i})=>{const w=tripWarn(t);const op=t.opts&&t.opts.length?t.opts:null;return `<div class="trip2" style="--tc:${TCOL[i%TCOL.length]}"><div class="tt" ${t.s?`data-jump="${t.s}"`:""} style="cursor:pointer"><b>${op?"🤔 Da decidere":esc(t.n)}</b><span>${fmtR(t)} · ${t.s?dRange(t.s,t.e).length+" gg":""}</span>${t.w?`<span class="who">con ${esc(t.w)}</span>`:""}${w.map(x=>`<span class="warn" style="margin:2px 0 0">${x}</span>`).join("")}</div>
 ${op?`<div class="sub2" style="margin:4px 0">Opzioni: tocca ✓ per scegliere</div><div class="sugg">${op.map((o,k)=>`<span class="optc"><button class="chip" data-tchoose="${i}|${k}">✓ ${(byName[o]||{}).fl||"📍"} ${esc(o)}</button><button class="ox" data-tdel="${i}|${k}">✕</button></span>`).join("")}</div>`:`<div class="sugg" style="margin-top:2px"><button class="chip" data-topts="${i}">➕ Aggiungi altre opzioni</button></div>`}
-<div class="addp" ${op||t._ad?"":"hidden"} id="tad${i}"><input type="text" id="taddIn${i}" list="allc" placeholder="Aggiungi un'opzione"><button class="sm" data-tadd="${i}">Aggiungi</button></div>
+${op||CM.addFor===i?`<div class="sub2" style="margin:6px 0 4px">Altre idee adatte a queste date</div><div class="sugg">${tripSug(t).map(c=>`<button class="chip" data-tsug="${i}|${esc(c.n)}">➕ ${c.fl} ${esc(c.n)}</button>`).join("")||'<span class="mt">Nessun altro posto adatto: scrivilo tu qui sotto.</span>'}</div><div class="addp" style="margin-top:6px"><input type="text" id="taddIn${i}" list="allc" placeholder="Oppure scrivi un posto"><button class="sm" data-tadd="${i}">Aggiungi</button>${!op?`<button class="sm" data-tclose="1">Chiudi</button>`:""}</div>`:""}
 <textarea data-tnote="${i}" placeholder="Note: voli, scali, orari, con chi, che giro fare…">${esc(t.note||"")}</textarea>
-${t.s?`<label class="fu">Ferie usate <input type="number" step="0.5" min="0" value="${tFer(t)}" data-fu="${i}"> <small>${t.fu!==undefined?"inserite da te":"calcolate: weekend e festivi esclusi"}</small></label>`:""}<div class="iact"><input type="text" value="${esc(t.w||"")}" data-tw2="${i}" placeholder="Con chi" style="flex:1;min-width:100px"><button class="sm del" data-trm="${i}">Elimina</button></div></div>`}).join(""):'<p class="hint">Nessun viaggio ancora.</p>'}`;
+${t.s?`<label class="fu">Ferie usate <input type="number" step="0.5" min="0" value="${tFer(t)}" data-fu="${i}"> <small>${t.fu!==undefined?"inserite da te":"calcolate: weekend e festivi esclusi"}</small></label>`:""}<div class="iact"><input type="text" value="${esc(t.w||"")}" data-tw2="${i}" placeholder="Con chi" style="flex:1;min-width:100px">${CM.del===i?`<button class="sm armed" data-tyes="${i}">Sì, elimina</button><button class="sm" data-tno="1">Annulla</button>`:`<button class="sm del" data-trm="${i}">Elimina</button>`}</div></div>`}).join(""):'<p class="hint">Nessun viaggio ancora.</p>'}`;
 c2.innerHTML=h;swipeMon()}
 
-function monNotes(Y,m){const pre=Y+"-"+String(m+1).padStart(2,"0");const rows=[];
+function monNotes(Y,m){const pre=Y+"-"+String(m+1).padStart(2,"0");const rows=[];const trows=(S.tr||[]).map((t,i)=>({t,i})).filter(({t})=>t.s&&t.s.slice(0,7)<=pre&&t.e.slice(0,7)>=pre);
 Object.entries(S.ev||{}).filter(([k])=>k.startsWith(pre)).forEach(([k,v])=>rows.push([k,"📌",v]));
 Object.entries(S.blk).filter(([k])=>k.startsWith(pre)).forEach(([k,v])=>rows.push([k,"⛔",typeof v==="string"?v:"Giorno no"]));
 const HY=holSet(Y);for(let d=1;d<=31;d++){const dt=new Date(Y,m,d);if(dt.getMonth()!==m)break;const k=isoD(dt);const fam=famOf(dt);if(fam)rows.push([k,"💛",fam]);const hx=HX()[key(dt)];if(hx)rows.push([k,"🎉",hx])}
-if(!rows.length)return"";rows.sort((a,b)=>a[0].localeCompare(b[0]));
+if(!rows.length&&!trows.length)return"";rows.sort((a,b)=>a[0].localeCompare(b[0]));
 const grp=[];rows.forEach(r=>{const l=grp[grp.length-1];const prev=l&&new Date(DD(l.e).getTime()+864e5);if(l&&l.ic===r[1]&&l.t===r[2]&&isoD(prev)===r[0])l.e=r[0];else grp.push({s:r[0],e:r[0],ic:r[1],t:r[2]})});
-return `<div class="mnotes">${grp.map(g=>`<div><b>${fmtD(g.s)}${g.e!==g.s?" → "+fmtD(g.e):""}</b> ${g.ic} ${esc(g.t)}</div>`).join("")}</div>`}
+return `<div class="mnotes">${trows.map(({t,i})=>`<div class="mtrip" style="--tc:${TCOL[i%TCOL.length]}" data-jump="${t.s}"><b>${fmtD(t.s)} → ${fmtD(t.e)}</b> ${t.opts?"🤔 "+t.opts.map(esc).join(" / "):((byName[parts(t.n)[0]]||{}).fl||"✈️")+" "+esc(t.n)}</div>`).join("")}${grp.map(g=>`<div><b>${fmtD(g.s)}${g.e!==g.s?" → "+fmtD(g.e):""}</b> ${g.ic} ${esc(g.t)}</div>`).join("")}</div>`}
 function ringSvg(p,lab){const r=32,L=2*Math.PI*r;return `<svg width="74" height="74" viewBox="0 0 74 74"><circle cx="37" cy="37" r="${r}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="37" cy="37" r="${r}" fill="none" stroke="var(--sea)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-p)}" style="transition:stroke-dashoffset .6s"/></svg><b>${lab}</b>`}
 function headIta(){const REGN=REG.length,rv=REG.filter(r=>regState(r).v).length;const pt=Object.values(PROV).flat(),pv=pt.filter(p=>S.prv[p]).length;const cv=ITP.filter(p=>P("Italia",p.n).v).length+myPlaces("Italia").filter(([n,p])=>p.v).length;
 document.getElementById("ring").innerHTML=ringSvg(pv/pt.length,Math.round(pv/pt.length*100)+"%");
@@ -979,6 +981,7 @@ const c=[ext(-1),ext(1)].filter(Boolean).sort((a,b)=>a[2]-b[2]||((b[1]-b[0])-(a[
 return out.sort((a,b)=>a.s.localeCompare(b.s))}
 function swipeMon(){const el=document.getElementById("bigMon");if(!el)return;let x0=null;el.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)stepMon(dx<0?1:-1)})}
 function stepMon(n){CM.mon+=n;if(CM.mon>11){CM.mon=0;CM.year++}if(CM.mon<0){CM.mon=11;CM.year--}cal2()}
+function tripSug(t){if(!t.s)return[];const s0=CM.s,e0=CM.e;CM.s=t.s;CM.e=t.e;let l=[];try{const have=new Set(t.opts?t.opts:[t.n]);l=optList().map(o=>o.c).filter(c=>!have.has(c.n)).slice(0,8)}catch(e){}CM.s=s0;CM.e=e0;return l}
 function tripWarn(t){const w=[];if(!t.s)return w;const ds=dRange(t.s,t.e);const nb=ds.filter(d=>S.blk[isoD(d)]);if(nb.length){const why=[...new Set(nb.map(d=>S.blk[isoD(d)]).filter(x=>typeof x==="string"))];w.push(`⛔ ${nb.length} ${nb.length===1?"giorno":"giorni"} no${why.length?": "+why.join(", "):""}`)}const ev=ds.map(d=>(S.ev||{})[isoD(d)]).filter(Boolean);if(ev.length)w.push("📌 Durante il viaggio: "+[...new Set(ev)].join(", "));
 const ms=[...new Set(ds.map(d=>d.getMonth()+1))];parts(t.n).forEach(p=>{const c=byName[p];if(c&&!ms.every(m=>c.m.has(m)))w.push(`${c.n} fuori dal periodo migliore (${best(c)})`)});
 const f=ds.filter(d=>famOf(d));if(f.length)w.push("📌 Include "+f.map(d=>famOf(d).replace("Compleanno","il compleanno")).join(" e "));return w}
@@ -1018,12 +1021,19 @@ if(d.pick){const i=CM.sel.indexOf(d.pick);if(i>=0)CM.sel.splice(i,1);else CM.sel
 if(d.pmake){const v=((document.getElementById("pName")||{}).value||"").trim();const typed=v?parts(v).map(p=>{const c=C.find(x=>x.n.toLowerCase()===p.toLowerCase());return c?c.n:p}).join(", "):"";const opts=[...CM.sel];if(typed)opts.push(typed);if(!opts.length)return;make(null,opts);return}
 if(d.tchoose){const[i,k]=d.tchoose.split("|").map(Number);const t=S.tr[i];t.n=t.opts[k];delete t.opts;persist();render();toast(`✓ Hai scelto ${t.n}`);return}
 if(d.tdel){const[i,k]=d.tdel.split("|").map(Number);const t=S.tr[i];t.opts.splice(k,1);if(t.opts.length===1){t.n=t.opts[0];delete t.opts}persist();render();return}
-if(d.topts){const t=S.tr[+d.topts];t.opts=[t.n];persist();cal2();const el=document.getElementById("taddIn"+d.topts);if(el)el.focus();return}
+if(d.topts){CM.addFor=+d.topts;cal2();return}
+if(d.tsug){const[i,n]=[+d.tsug.split("|")[0],d.tsug.split("|").slice(1).join("|")];const t=S.tr[i];if(!t.opts)t.opts=[t.n];if(!t.opts.includes(n))t.opts.push(n);t.n="Da decidere";persist();render();return}
+if(d.tclose!==undefined){CM.addFor=null;cal2();return}
 if(d.tadd){const i=+d.tadd;const v=(document.getElementById("taddIn"+i).value||"").trim();if(!v)return;const c=C.find(x=>x.n.toLowerCase()===v.toLowerCase());const t=S.tr[i];t.opts=t.opts||[t.n];t.opts.push(c?c.n:v);t.n="Da decidere";persist();render();return}
-if(d.trm){if(b.dataset.armed){S.tr.splice(+d.trm,1);persist();render();toast("Viaggio eliminato");return}b.dataset.armed="1";b.textContent="Sicura? Tocca di nuovo";b.classList.add("armed");setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Elimina";b.classList.remove("armed")}},3000);return}
+if(d.trm){CM.del=+d.trm;cal2();return}
+if(d.tyes){S.tr.splice(+d.tyes,1);CM.del=null;persist();render();toast("Viaggio eliminato");return}
+if(d.tno!==undefined){CM.del=null;cal2();return}
 if(d.addidea){const v=(document.getElementById("newIdea").value||"").trim();if(!v)return;const c=C.find(x=>x.n.toLowerCase()===v.toLowerCase());S.ins[c?c.n:v]=Date.now();persist();cal2();return}
 if(d.pidea){planFor(d.pidea);return}
-if(d.ridea){delete S.ins[d.ridea];persist();cal2();return}});
+if(d.ridea){delete S.ins[d.ridea];persist();cal2();iTabs();toast("Idea rimossa");return}
+if(d.clr){CM.clr=1;cal2();return}
+if(d.clrno){CM.clr=0;cal2();return}
+if(d.clryes){S.ins={};CM.clr=0;persist();cal2();iTabs();toast("Idee cancellate");return}});
 c2.addEventListener("input",e=>{const ds=e.target.dataset;if(ds.fb!=="h"&&ds.fb!=="hpd")return;const B=S.fb[CM.year]||{};const hh=ds.fb==="h"?+e.target.value||0:+B.h||0;const hp=ds.fb==="hpd"?+e.target.value||8:+B.hpd||8;const el=document.getElementById("fbConv");if(el)el.textContent=`= ${Math.round(hh/hp*10)/10} giorni`});
 c2.addEventListener("change",e=>{const ds=e.target.dataset;if(ds.tnote!==undefined){const t=S.tr[+ds.tnote];const v=e.target.value;if(v.trim())t.note=v;else delete t.note;persist();return}if(ds.fb){const Y=CM.year;const B=(S.fb[Y]=S.fb[Y]||{});const v=e.target.value;if(v==="")delete B[ds.fb];else B[ds.fb]=+v;persist();cal2();const d=c2.querySelector(".fbox");if(d)d.open=true;return}
 if(ds.fu!==undefined){const t=S.tr[+ds.fu];const v=e.target.value;if(v===""||+v===ferieN(t.s,t.e))delete t.fu;else t.fu=+v;persist();cal2();return}
@@ -1032,9 +1042,21 @@ cTab.onclick=e=>{const b=e.target.closest("button");if(!b)return;CTAB=b.dataset.
 
 /* ---------- province ---------- */
 const PROV={"Piemonte": ["Alessandria", "Asti", "Biella", "Cuneo", "Novara", "Torino", "Verbano-Cusio-Ossola", "Vercelli"], "Valle d'Aosta": ["Valle d'Aosta"], "Liguria": ["Genova", "Imperia", "La Spezia", "Savona"], "Lombardia": ["Bergamo", "Brescia", "Como", "Cremona", "Lecco", "Lodi", "Mantova", "Milano", "Monza e della Brianza", "Pavia", "Sondrio", "Varese"], "Trentino-Alto Adige": ["Bolzano", "Trento"], "Veneto": ["Belluno", "Padova", "Rovigo", "Treviso", "Venezia", "Verona", "Vicenza"], "Friuli-Venezia Giulia": ["Gorizia", "Pordenone", "Trieste", "Udine"], "Emilia-Romagna": ["Bologna", "Ferrara", "Forlì-Cesena", "Modena", "Parma", "Piacenza", "Ravenna", "Reggio nell'Emilia", "Rimini"], "Marche": ["Ancona", "Ascoli Piceno", "Fermo", "Macerata", "Pesaro e Urbino"], "Toscana": ["Arezzo", "Firenze", "Grosseto", "Livorno", "Lucca", "Massa-Carrara", "Pisa", "Pistoia", "Prato", "Siena"], "Umbria": ["Perugia", "Terni"], "Lazio": ["Frosinone", "Latina", "Rieti", "Roma", "Viterbo"], "Campania": ["Avellino", "Benevento", "Caserta", "Napoli", "Salerno"], "Abruzzo": ["Chieti", "L'Aquila", "Pescara", "Teramo"], "Molise": ["Campobasso", "Isernia"], "Puglia": ["Bari", "Barletta-Andria-Trani", "Brindisi", "Foggia", "Lecce", "Taranto"], "Basilicata": ["Matera", "Potenza"], "Calabria": ["Catanzaro", "Cosenza", "Crotone", "Reggio Calabria", "Vibo Valentia"], "Sicilia": ["Agrigento", "Caltanissetta", "Catania", "Enna", "Messina", "Palermo", "Ragusa", "Siracusa", "Trapani"], "Sardegna": ["Cagliari", "Gallura Nord-Est Sardegna", "Medio Campidano", "Nuoro", "Ogliastra", "Oristano", "Sassari", "Sulcis Iglesiente"]};
-function provDraw(){const el=document.getElementById("itprov");if(!el)return;const tot=Object.values(PROV).flat().length,nv=Object.values(PROV).flat().filter(p=>S.prv[p]).length;const op=[...el.querySelectorAll("details[open]")].map(d=>d.dataset.r);
-el.innerHTML=`<div class="lbl" style="font-size:18px;margin-top:16px">Le mie province <span class="mt" style="color:var(--soft);font-size:14px">${nv}/${tot}</span></div>`+Object.keys(PROV).sort((a,b)=>a.localeCompare(b)).map(r=>{const l=PROV[r],k=l.filter(p=>S.prv[p]).length;return `<details class="cont" data-r="${esc(r)}" ${op.includes(r)?"open":""}><summary>${esc(r)}<span class="mt" style="font-size:14px;color:var(--soft)">${k}/${l.length}</span></summary><div class="pbar"><i style="width:${k/l.length*100}%"></i></div><div class="provs">${l.map(p=>`<button class="pchip ${S.prv[p]?"on":""}" data-prv="${esc(p)}">${S.prv[p]?"✓ ":""}${esc(p)}</button>`).join("")}</div></details>`}).join("")}
-document.getElementById("itprov").addEventListener("click",e=>{const b=e.target.closest("[data-prv]");if(!b)return;const p=b.dataset.prv;S.prv[p]=!S.prv[p];if(!S.prv[p])delete S.prv[p];persist();provDraw();head()});
+let OPENR=null;
+function provDraw(){const el=document.getElementById("itprov");if(!el)return;const allP=Object.values(PROV).flat(),nv=allP.filter(p=>S.prv[p]).length;const op=new Set([...el.querySelectorAll("details[open]")].map(d=>d.dataset.r));if(OPENR)op.add(OPENR);
+el.innerHTML=`<div class="lbl" style="font-size:18px;margin-top:16px">Le mie regioni <span class="mt" style="color:var(--soft);font-size:14px">${nv}/${allP.length} province</span></div>`+REG.slice().sort((x,y)=>x.localeCompare(y)).map((r,ri)=>{const l=PROV[r]||[],k=l.filter(p=>S.prv[p]).length;const ps=ITP.filter(p=>p.r===r);const mine=myPlaces("Italia").filter(([n,p])=>p.r===r);const pv=ps.filter(p=>P("Italia",p.n).v).length+mine.filter(([n,p])=>p.v).length;const st=regState(r);
+return `<details class="cont reg" data-r="${esc(r)}" ${op.has(r)?"open":""}><summary><span>${st.v?"✅ ":""}${esc(r)}</span><span class="mt" style="font-size:13px;color:var(--soft);text-align:right">${k}/${l.length} prov · ${pv} posti</span></summary><div class="pbar"><i style="width:${l.length?k/l.length*100:0}%"></i></div>
+<div class="rbody"><div class="sub2">Province</div><div class="provs" style="padding:0">${l.map(p=>`<button class="pchip ${S.prv[p]?"on":""}" data-prv="${esc(p)}">${S.prv[p]?"✓ ":""}${esc(p)}</button>`).join("")}</div>
+<div class="sub2">Città e posti principali</div><div class="zones">${ps.map(p=>placeRow("Italia",p.n,p.t,p.m,(itActive()&&itMatch(p)?"hit ":"")+"pr"+ITP.indexOf(p))).join("")}${mine.map(([n])=>placeRow("Italia",n)).join("")}</div>
+<div class="addp" style="margin-top:8px"><input type="text" id="np${ri}" placeholder="Aggiungi un posto in ${esc(r)}"><button class="sm" data-addr="${esc(r)}|${ri}|v">✓ Visto</button><button class="sm" data-addr="${esc(r)}|${ri}|f">★ Voglio</button></div>
+<button class="sm" style="margin-top:8px" data-showr="${esc(r)}">🗺️ Vedi sulla mappa</button></div></details>`}).join("")}
+document.getElementById("itprov").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.prv){S.prv[d.prv]=!S.prv[d.prv];if(!S.prv[d.prv])delete S.prv[d.prv];persist();provDraw();ita();head();return}
+if(d.showr){openRegion(d.showr);document.getElementById("itmap").scrollIntoView({behavior:"smooth",block:"center"});return}
+if(d.addr){const[r,ri,k]=d.addr.split("|");const v=(document.getElementById("np"+ri).value||"").trim();if(!v)return;pset("Italia",v,"c",1);S.pl.Italia[v].r=r;pset("Italia",v,k,1);OPENR=r;persist();render();return}
+const det=b.closest("details.reg");if(det)OPENR=det.dataset.r;
+if(placeAct(d)){persist();render();return}
+if(d.pv){const[c,n]=d.pv.split("|");pset(c,n,"v")}else if(d.pf){const[c,n]=d.pf.split("|");pset(c,n,"f")}else if(d.px){const[c,n]=d.px.split("|");delete (S.pl[c]||{})[n]}else return;persist();render()});
 
 /* ---------- clima (Open-Meteo) ---------- */
 const CLM={};
