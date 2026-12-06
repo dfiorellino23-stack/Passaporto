@@ -153,6 +153,7 @@ a.chip{text-decoration:none;color:var(--ink)}
 .sm.armed{background:var(--coral);color:#fff}
 .itl{background:var(--bg);border-radius:14px;padding:10px 12px}.istop{display:flex;gap:10px;align-items:flex-start}.istop b{font-size:14.5px}.idot{width:12px;height:12px;border-radius:50%;background:var(--sea);margin-top:4px;flex:none}.idays{display:inline-block;margin-left:8px;background:var(--seaS);color:var(--sea);border-radius:8px;padding:1px 7px;font-size:12px;font-weight:700}.ilink{width:2px;height:14px;background:var(--line);margin:2px 0 2px 5px}
 details.reg summary{gap:8px}.rbody{padding:0 14px 14px}
+.offw{background:var(--bg);border-radius:12px;padding:8px 11px;margin-top:8px;font-size:13.5px}.offw ul,.offl{margin:4px 0 0;padding-left:18px;line-height:1.45}
 .zr{display:flex;align-items:center;gap:6px}.pv,.pf,.px{width:32px;height:32px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:800;color:var(--soft)}.pv.on{background:var(--sea);border-color:var(--sea);color:#fff}.pf.on{background:var(--sun);border-color:var(--sun);color:#1b2b3a}.px{border:0;background:none}
 .addp{display:flex;gap:6px;flex-wrap:wrap}.addp input{flex:1;min-width:150px}
 .zones{display:flex;flex-direction:column;gap:6px}.zone{background:var(--bg);border-radius:12px;padding:8px 11px;border:1.5px solid transparent}.zone.hit{border-color:var(--sea)}.zone b{font-size:14px}.zone .zm{font-size:12px;color:var(--soft)}
@@ -219,8 +220,8 @@ details.cont summary::-webkit-details-marker{display:none}
 .stampL{right:22px;color:var(--coral);transform:rotate(12deg);opacity:var(--l,0)}.stampR{left:22px;color:#0b6e69;transform:rotate(-12deg);opacity:var(--r,0)}
 .dend{position:absolute;inset:0;border:2px dashed var(--line);border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
 .dcard.isc{border:3px dashed #fff;outline:3px solid var(--coral)}
-.deck{height:min(480px,62svh)!important}
-.dcard{gap:10px!important;padding:18px!important;overflow-y:auto!important}
+.deck{height:auto!important;min-height:300px}
+.dcard{gap:10px!important;padding:18px!important;overflow:visible!important;inset:auto!important;top:0!important;left:0!important;right:0!important}
 .dhead{display:flex;align-items:center;gap:12px}.dhead .bigf{font-size:46px}.dhead h2{font-size:28px!important}.dhead .crz{margin-left:auto;align-self:flex-start}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tiles div{background:rgba(255,255,255,.72);border-radius:12px;padding:7px 9px;display:flex;flex-direction:column}
 .tiles span{font-size:11px;font-weight:700;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tiles b{font-size:14px;line-height:1.2}.tiles small{font-size:11px;opacity:.7}
@@ -327,7 +328,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="c2"></div>
 <div id="cal" hidden></div><div id="sum" hidden></div>
 </section>
-<p class="save" id="saveinfo"></p><p class="save" style="margin-top:2px">versione 6 dicembre · v10</p>
+<p class="save" id="saveinfo"></p><p class="save" style="margin-top:2px">versione 6 dicembre · v14</p>
 </main>
 
 <div class="scrim" id="scrim"></div>
@@ -408,7 +409,7 @@ function loadScript(src){return new Promise((ok,ko)=>{const s=document.createEle
 function showLogin(){if(document.getElementById("lgn"))return;const d=document.createElement("div");d.id="lgn";
  d.style.cssText="position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px";
  let mode="in";
- const draw=()=>{d.innerHTML=`<div class="lgbox"><div style="font-size:42px">🧭</div><h2 style="margin:6px 0 4px">Il mio passaporto</h2><div style="font-size:11px;color:var(--soft)">versione 6 dicembre · v10</div><p class="hint" style="margin:0 0 14px">${mode==="up"?"Crea il tuo account: i tuoi viaggi li vedi solo tu.":mode==="reset"?"Ti mando un'email per scegliere una nuova password.":"Accedi per vedere i tuoi viaggi."}</p>
+ const draw=()=>{d.innerHTML=`<div class="lgbox"><div style="font-size:42px">🧭</div><h2 style="margin:6px 0 4px">Il mio passaporto</h2><div style="font-size:11px;color:var(--soft)">versione 6 dicembre · v14</div><p class="hint" style="margin:0 0 14px">${mode==="up"?"Crea il tuo account: i tuoi viaggi li vedi solo tu.":mode==="reset"?"Ti mando un'email per scegliere una nuova password.":"Accedi per vedere i tuoi viaggi."}</p>
  ${mode==="up"?'<input id="lgN" type="text" placeholder="Il tuo nome" autocomplete="given-name">':""}<input id="lgE" type="email" placeholder="Email" autocomplete="email">${mode!=="reset"?`<input id="lgP" type="password" placeholder="Password${mode==="up"?" (almeno 6 caratteri)":""}" autocomplete="${mode==="up"?"new-password":"current-password"}">`:""}
  <button id="lgB" class="btn" style="width:100%">${mode==="up"?"Crea account":mode==="reset"?"Invia email":"Accedi"}</button><p id="lgX" style="color:var(--coral);font-size:13px;min-height:18px"></p>
  <div class="lglinks">${mode!=="in"?'<button data-m="in">Ho già un account</button>':'<button data-m="up">Crea un account</button><button data-m="reset">Password dimenticata?</button>'}</div></div>`;
@@ -503,7 +504,7 @@ const tags=[c.ct,c.sea?'<span class="tag s">Mare</span>':"",c.meta?'<span class=
 const wins=WINS.filter(w=>!w.block&&c.m.has(w.mi+1));
 const pl=Object.entries(S.p).find(([k,l])=>l.some(t=>parts(t.n).includes(c.n)));
 const ci=Math.max(0,CONTS.indexOf(c.ct)),flq=flight(c),lv=COSTL[c.n]||2;
-sheet.innerHTML=`<div class="hero" style="--hc:var(--c${ci})"><button class="xbtn" data-close="1" aria-label="Chiudi">✕</button><span class="flag bigf">${c.fl}</span><h2>${esc(c.n)}</h2><div class="tags">${tags.map(t=>t.startsWith("<")?t:`<span class="tag">${esc(t)}</span>`).join("")}</div>
+sheet.innerHTML=`<div class="hero" style="--hc:var(--c${ci})"><button class="xbtn" data-close="1" aria-label="Chiudi">✕</button><span class="flag bigf">${c.fl}</span><h2>${esc(c.n)}</h2>
 <div class="quick"><span>📅 ${best(c)}</span><span>⏱️ ${c.d}+ gg</span><span>${COSTT[lv].split(" · ")[0]}</span>${flq?`<span>✈️ ${flq.h.replace("circa ","")}</span>`:""}</div></div>
 <div class="acts"><button class="act v ${S.v[c.n]?"on":""}" data-a="v"><b>✓</b>${S.v[c.n]?"Visto!":"Visto"}</button><button class="act f ${S.f[c.n]?"on":""}" data-a="f"><b>★</b>Preferito</button><button class="act x ${S.x[c.n]?"on":""}" data-a="x"><b>⦸</b>${S.x[c.n]?"Escluso":"Escludi"}</button></div>
 <div class="stabs">${[["info","Info"],["dove","Dove andare"],["mio","Note e 2027"]].map(([k,l])=>`<button class="${STAB===k?"on":""}" data-stab="${k}">${l}</button>`).join("")}</div>
@@ -793,7 +794,7 @@ const why=it.crazy?crazyWhy(c):whyOf(it.o);
 return `<div class="dcard ${it.crazy?"isc":""}" data-pos="${pos}" style="--hc:${it.crazy?"var(--coral)":`var(--c${ci})`}">
 <div class="dhead"><span class="bigf">${c.fl}</span><div><h2>${esc(c.n)}</h2><div class="dsub">${esc(c.ct)}</div></div>${it.crazy?'<span class="crz">🤪 Pazzerella</span>':""}</div>
 <div class="tiles" data-cn="${esc(c.n)}"><div><span>📅 ${esc(wlab)}</span><b>${when}</b></div><div><span>✈️ Volo · ⏱️ giorni</span><b>${fl?fl.h.replace("circa ","~"):"—"} · ${c.d}+ gg</b></div></div><div class="tiles cmon" data-m="${cMon(c,zs)}"><div><span>🌡️ Clima</span><b>carico…</b></div></div>
-<div class="dsec"><h5>${it.crazy?"Perché è pazzerella":"Perché te lo propongo"}</h5>${it.crazy?`<ul>${why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:`<div class="why">${why.map(w=>`<span class="tag">${esc(w)}</span>`).join("")}</div>`}</div>
+<div class="dsec offc" ${c.m.size>=12?"hidden":""}><h5>🤔 Perché non tutto l'anno</h5><ul class="offl">${offHTML(c,null)}</ul></div><div class="dsec"><h5>${it.crazy?"Perché è pazzerella":"Perché te lo propongo"}</h5>${it.crazy?`<ul>${why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:`<div class="why">${why.map(w=>`<span class="tag">${esc(w)}</span>`).join("")}</div>`}</div>
 ${GUIDE[c.n]&&GUIDE[c.n].avoid.length?`<div class="dsec"><h5>⚠️ Da sapere</h5><ul><li>${esc(GUIDE[c.n].avoid[0])}</li></ul></div>`:""}<div class="dsec"><h5>${it.crazy?"Cosa potresti fare":"Cosa fare"}</h5><ul>${doList(c,zs)}</ul></div>
 <div class="dhint2">Tocca per tutti i dettagli</div>
 <div class="stampL">NO</div><div class="stampR">SALVA</div></div>`}
@@ -806,7 +807,8 @@ else iRes.innerHTML=`<div class="dcount" id="dCount">${top.length?left+" carte r
 <div class="dbtns"><button class="db undo" data-dk="undo" aria-label="Torna indietro" ${DK.h.length?"":"disabled"}>↩<small>indietro</small></button><button class="db no" data-dk="no" aria-label="Salta">✕<small>salta</small></button><button class="db been" data-dk="info" aria-label="Dettagli">i<small>dettagli</small></button><button class="db yes" data-dk="yes" aria-label="Salva">♥<small>salva</small></button></div>
 <div id="rbBox">${PEND?reasonBar():""}</div><p class="hint" style="text-align:center;margin-top:4px">Scorri a destra per salvarla nelle idee, a sinistra per saltarla.</p>
 <div style="text-align:center;margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="sm" id="iList">📋 Vedi tutte in lista</button><button class="sm" id="iIdeas">💡 Le mie idee</button></div>`;
-const el=iRes.querySelector('.dcard[data-pos="0"]');if(el){drag(el);climFill(el)}}
+const el=iRes.querySelector('.dcard[data-pos="0"]');if(el){drag(el);fitDeck();climFill(el).then(fitDeck)}else fitDeck()}
+function fitDeck(){const dk=iRes.querySelector(".deck");if(!dk)return;const cs=[...dk.querySelectorAll(".dcard")];const h=Math.max(300,...cs.map(c=>c.offsetHeight+(+c.dataset.pos||0)*12));dk.style.height=h+"px"}
 function act(kind){const it=DK.q.shift();if(!it)return;const n=it.c.n;DK.h.push({it,kind,prev:S.ins[n]});if(DK.h.length>30)DK.h.shift();
 if(kind==="yes"){S.ins[n]=Date.now();IR.dis.add(n);persist();toast(`💡 ${n} aggiunto alle idee di viaggio`);iTabs()}else if(kind==="no"){IR.dis.add(n);PEND={c:it.c,N:iNow()}}dDraw()}
 function fly(el,kind){const dx=kind==="yes"?1:kind==="no"?-1:0;el.style.transition="transform .3s ease, opacity .3s";el.style.transform=`translate(${dx*500}px,${kind==="been"?-500:0}px) rotate(${dx*25}deg)`;el.style.opacity="0";setTimeout(()=>act(kind),260)}
@@ -1094,8 +1096,8 @@ return `<div class="ctab"><table><tr><th></th>${M.map((m,i)=>`<th><button class=
 <tr><td>🌙 min</td>${cl.months.map(m=>`<td>${m?r0(m.mn)+"°":"–"}</td>`).join("")}</tr>
 <tr><td>🌧️ giorni</td>${cl.months.map(m=>`<td>${m?r0(m.rd):"–"}</td>`).join("")}</tr>
 ${hasSea?`<tr><td>🌊 mare</td>${cl.months.map(m=>`<td>${m&&m.sea!=null?r0(m.sea)+"°":"–"}</td>`).join("")}</tr><tr><td>🏊 bagno</td>${cl.months.map(m=>{const s=m&&swim(m.sea);return `<td title="${s?s[1]:""}">${s?s[0]:"–"}</td>`}).join("")}</tr>`:""}</table></div>
-<p class="hint" style="margin:6px 0 0">Medie 2023-2025 a ${esc(cl.place)}${cl.seaPlace&&cl.seaPlace!==cl.place?`, mare a ${esc(cl.seaPlace)}`:""} (dati Open-Meteo). I mesi in giallo sono il periodo migliore: toccali per cambiarlo. Bagno: 🏊 25°+ · 🙂 23-24° · 🥶 21-22° · ❄️ sotto 21°, valori indicativi.</p>`}
-async function climFill(el){const n=el.querySelector("[data-cn]");if(!n)return;const c=byName[n.dataset.cn];const box=el.querySelector(".cmon");if(!box)return;const cl=await getClim(c);if(!el.isConnected)return;
+${offHTML(c,cl)?`<div class="offw"><b>🤔 Perché non tutto l'anno?</b><ul>${offHTML(c,cl)}</ul></div>`:""}<p class="hint" style="margin:6px 0 0">Medie 2023-2025 a ${esc(cl.place)}${cl.seaPlace&&cl.seaPlace!==cl.place?`, mare a ${esc(cl.seaPlace)}`:""} (dati Open-Meteo). I mesi in giallo sono il periodo migliore: toccali per cambiarlo. Bagno: 🏊 25°+ · 🙂 23-24° · 🥶 21-22° · ❄️ sotto 21°, valori indicativi.</p>`}
+async function climFill(el){const n=el.querySelector("[data-cn]");if(!n)return;const c=byName[n.dataset.cn];const box=el.querySelector(".cmon");if(!box)return;const cl=await getClim(c);if(!el.isConnected)return;const ol=el.querySelector(".offl");if(ol){const h=offHTML(c,cl);ol.innerHTML=h;ol.parentElement.hidden=!h}
 const mi=+box.dataset.m;const m=cl&&cl.months[mi-1];if(!m){box.innerHTML=`<div><span>Clima</span><b>non disponibile</b></div>`;return}const s=swim(m.sea);
 box.innerHTML=`<div><span>🌡️ ${ML[mi-1]}</span><b>${r0(m.mn)}°-${r0(m.mx)}°</b></div><div><span>🌧️ Pioggia</span><b>${r0(m.rd)} giorni</b></div>${s?`<div><span>🌊 Mare ${r0(m.sea)}°</span><b>${s[0]} ${s[1]}</b></div>`:""}`}
 
@@ -1114,6 +1116,22 @@ if(d.fdel!==undefined){const l=FAML().slice();l.splice(+d.fdel,1);S.fam=l;persis
 if(d.fadd){const v=document.getElementById("setFD").value,t=document.getElementById("setFT").value.trim();if(!v||!t)return;const dt=DD(v);const l=FAML().slice();l.push({k:key(dt),t});S.fam=l;persist();openSettings();cal2();return}
 if(d.login){closeSheet();try{showLogin()}catch(x){location.reload()}return}
 if(d.logout){b.textContent="Esco…";b.disabled=true;try{localStorage.removeItem(LK)}catch(x){}const done=()=>{closeSheet();location.reload()};try{firebase.auth().signOut().then(done,done)}catch(x){done()}}});
+
+/* ---------- perché non negli altri mesi ---------- */
+function mRange(ms){ms=[...new Set(ms)].sort((a,b)=>a-b);if(!ms.length)return"";const out=[];let s=ms[0],p=ms[0];for(let i=1;i<=ms.length;i++){const x=ms[i];if(x===p+1){p=x;continue}out.push(s===p?M[s-1]:M[s-1]+"-"+M[p-1]);s=p=x}
+if(out.length>1&&ms[0]===1&&ms[ms.length-1]===12){const a=out.shift(),b=out.pop();out.unshift(b.split("-")[0]+"-"+(a.split("-")[1]||a))}return out.join(", ")}
+function offWhy(c,cl){const off=[...Array(12)].map((_,i)=>i+1).filter(m=>!c.m.has(m));if(!off.length)return[];const ll=cll(c)||[0,0];const[lo,la]=ll;const R={};const add=(k,m)=>{(R[k]=R[k]||[]).push(m)};
+off.forEach(m=>{
+ if(la>5&&la<30&&lo>-100&&lo<-55&&m>=6&&m<=11)add("piogge e stagione degli uragani",m);
+ else if(la>-10&&la<28&&lo>65&&lo<125&&m>=5&&m<=10)add("monsone, più piogge",m);
+ else if(la<-5&&la>-26&&lo>30&&lo<75&&m>=1&&m<=3)add("piogge e rischio cicloni",m);
+ const x=cl&&cl.months&&cl.months[m-1];if(!x)return;
+ if(x.mx>=35)add("troppo caldo",m);else if(x.mx<=8)add("freddo",m);
+ if(x.rd>=13&&!(R["piogge e stagione degli uragani"]||[]).includes(m)&&!(R["monsone, più piogge"]||[]).includes(m)&&!(R["piogge e rischio cicloni"]||[]).includes(m))add("più giorni di pioggia",m);
+ if(c.sea&&x.sea!=null&&x.sea<21)add("mare freddo",m)});
+const l=Object.entries(R).map(([k,ms])=>({k,ms})).sort((a,b)=>b.ms.length-a.ms.length).slice(0,3);
+if(!l.length)return[{k:"di solito più folla, prezzi o meteo meno stabile: è comunque visitabile",ms:off}];return l}
+function offHTML(c,cl){const l=offWhy(c,cl);if(!l.length)return"";return l.map(x=>`<li><b>${mRange(x.ms)}</b>: ${esc(x.k)}</li>`).join("")}
 /* ---------- generale ---------- */
 {const dl=document.createElement("datalist");dl.id="allc";C.forEach(c=>dl.appendChild(new Option(c.n)));document.body.appendChild(dl)}
 let HTAB="map";
