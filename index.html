@@ -234,6 +234,7 @@ details.cont summary::-webkit-details-marker{display:none}
 .db:active{transform:scale(.9)}
 .pick.crazy{border-style:dashed;border-color:var(--coral)}
 nav.tab button{font-size:11px}
+.lgbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;max-width:360px;width:100%;text-align:center}.lgbox input{width:100%;margin-bottom:8px}.lglinks{display:flex;flex-direction:column;gap:4px}.lglinks button{border:0;background:none;color:var(--sea);font-weight:600;cursor:pointer;padding:4px}
 .empty{color:var(--soft);padding:30px 10px;text-align:center}
 /* 2027 */
 .sum{display:flex;gap:10px;margin-bottom:12px;overflow-x:auto}
@@ -277,7 +278,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <body>
 <header>
 <div class="ring" id="ring"></div>
-<button class="srch" id="srchBtn" aria-label="Cerca">🔍</button><div style="flex:1"><h1>Il passaporto <span class="hand">di Dani</span></h1><p class="sub" id="sub"></p></div>
+<button class="srch" id="setBtn" aria-label="Impostazioni" style="order:4">⚙️</button><button class="srch" id="srchBtn" aria-label="Cerca">🔍</button><div style="flex:1"><h1>Il passaporto <span class="hand">di Dani</span></h1><p class="sub" id="sub"></p></div>
 </header>
 <main>
 <section class="view on" id="v-map">
@@ -397,20 +398,29 @@ let S={prv:{},v:{},x:{},f:{},n:{},p:{},mo:{},dd:{},pl:{},rv:{},ins:{},tr:[],blk:
 const LK="passaporto-dani-v2";
 let dbRef=null,saveT=null,ready=false;
 function info(t){const el=document.getElementById("saveinfo");if(el)el.textContent=t}
-function apply(o){if(!o)return false;["v","x","f","n","p","mo","dd","pl","rv","ins","tr","blk","fb","lr","ev","hx","mig","prv"].forEach(k=>{if(o[k])S[k]=o[k]});return true}
-function firstRun(){C.forEach(c=>{if(c.w)S.x[c.n]=1})}
+function apply(o){if(!o)return false;["v","x","f","n","p","mo","dd","pl","rv","ins","tr","blk","fb","lr","ev","hx","mig","prv","fam"].forEach(k=>{if(o[k])S[k]=o[k]});if(o.name!==undefined)S.name=o.name;if(o.init){if(o.hx===undefined)S.hx=null;if(o.fam===undefined)S.fam=null;if(o.name===undefined)S.name=null}return true}
+function firstRun(){C.forEach(c=>{if(c.w)S.x[c.n]=1});S.hx={};S.fam=[];S.name=""}
 function loadLocal(){try{const r=localStorage.getItem(LK);if(r)return JSON.parse(r)}catch(e){}return null}
-function persist(){clearTimeout(saveT);saveT=setTimeout(()=>{const data={v:S.v,x:S.x,f:S.f,n:S.n,p:S.p,mo:S.mo,dd:S.dd,pl:S.pl,rv:S.rv,ins:S.ins,tr:S.tr,blk:S.blk,fb:S.fb,prv:S.prv,lr:S.lr,ev:S.ev,hx:S.hx,mig:S.mig,init:1};
+function persist(){clearTimeout(saveT);saveT=setTimeout(()=>{const data={v:S.v,x:S.x,f:S.f,n:S.n,p:S.p,mo:S.mo,dd:S.dd,pl:S.pl,rv:S.rv,ins:S.ins,tr:S.tr,blk:S.blk,fb:S.fb,prv:S.prv,lr:S.lr,ev:S.ev,hx:S.hx,fam:S.fam,name:S.name,mig:S.mig,init:1};
  try{localStorage.setItem(LK,JSON.stringify(data))}catch(e){}
  if(dbRef){dbRef.set(JSON.stringify(data)).then(()=>info("Salvato nel cloud ✓")).catch(()=>info("Errore nel salvataggio cloud"))}},500)}
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
 function showLogin(){if(document.getElementById("lgn"))return;const d=document.createElement("div");d.id="lgn";
  d.style.cssText="position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px";
- d.innerHTML=`<div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;max-width:340px;width:100%;text-align:center"><div style="font-size:42px">🧭</div><h2 style="margin:6px 0 16px">Il passaporto di Dani</h2><input id="lgE" type="text" placeholder="Email" style="width:100%;margin-bottom:8px"><input id="lgP" type="password" placeholder="Password" style="width:100%;margin-bottom:12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px"><button id="lgB" class="btn" style="width:100%">Accedi</button><p id="lgX" style="color:var(--coral);font-size:13px;min-height:18px"></p></div>`;
- document.body.appendChild(d);
- const go=()=>{const e=lgE.value.trim(),p=lgP.value;if(!e||!p){lgX.textContent="Inserisci email e password";return}
-  firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(()=>firebase.auth().signInWithEmailAndPassword(e,p)).catch(()=>lgX.textContent="Email o password errati")};
- lgB.onclick=go;lgP.onkeydown=ev=>{if(ev.key==="Enter")go()}}
+ let mode="in";
+ const draw=()=>{d.innerHTML=`<div class="lgbox"><div style="font-size:42px">🧭</div><h2 style="margin:6px 0 4px">Il mio passaporto</h2><p class="hint" style="margin:0 0 14px">${mode==="up"?"Crea il tuo account: i tuoi viaggi li vedi solo tu.":mode==="reset"?"Ti mando un'email per scegliere una nuova password.":"Accedi per vedere i tuoi viaggi."}</p>
+ ${mode==="up"?'<input id="lgN" type="text" placeholder="Il tuo nome" autocomplete="given-name">':""}<input id="lgE" type="email" placeholder="Email" autocomplete="email">${mode!=="reset"?`<input id="lgP" type="password" placeholder="Password${mode==="up"?" (almeno 6 caratteri)":""}" autocomplete="${mode==="up"?"new-password":"current-password"}">`:""}
+ <button id="lgB" class="btn" style="width:100%">${mode==="up"?"Crea account":mode==="reset"?"Invia email":"Accedi"}</button><p id="lgX" style="color:var(--coral);font-size:13px;min-height:18px"></p>
+ <div class="lglinks">${mode!=="in"?'<button data-m="in">Ho già un account</button>':'<button data-m="up">Crea un account</button><button data-m="reset">Password dimenticata?</button>'}</div></div>`;
+ d.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>{mode=x.dataset.m;draw()});
+ const E=()=>document.getElementById("lgE").value.trim(),PW=()=>(document.getElementById("lgP")||{}).value||"",X=t=>document.getElementById("lgX").textContent=t;
+ const err=c=>({"auth/email-already-in-use":"Esiste già un account con questa email","auth/invalid-email":"Email non valida","auth/weak-password":"Password troppo corta (almeno 6 caratteri)","auth/user-not-found":"Nessun account con questa email","auth/wrong-password":"Email o password errati","auth/invalid-credential":"Email o password errati","auth/too-many-requests":"Troppi tentativi, riprova tra poco"}[c]||"Qualcosa non ha funzionato, riprova");
+ const go=()=>{const e=E(),p=PW();if(!e){X("Inserisci l'email");return}const au=firebase.auth();
+  if(mode==="reset"){au.sendPasswordResetEmail(e).then(()=>X("Fatto! Controlla la tua email (anche lo spam).")).catch(x=>X(err(x.code)));return}
+  if(!p){X("Inserisci la password");return}
+  au.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(()=>mode==="up"?au.createUserWithEmailAndPassword(e,p).then(()=>{const nm=(document.getElementById("lgN")||{}).value||"";S.name=nm.trim();persist()}):au.signInWithEmailAndPassword(e,p)).catch(x=>X(err(x.code)))};
+ document.getElementById("lgB").onclick=go;d.querySelectorAll("input").forEach(i=>i.onkeydown=ev=>{if(ev.key==="Enter")go()})};
+ draw();document.body.appendChild(d)}
 function hideLogin(){const d=document.getElementById("lgn");if(d)d.remove()}
 if(!apply(loadLocal()))firstRun();
 (async()=>{
@@ -425,7 +435,7 @@ if(!apply(loadLocal()))firstRun();
    hideLogin();
    dbRef=firebase.database().ref("passaporto/"+u.uid+"/data");
    const snap=await dbRef.get();
-   if(snap.exists()){apply(JSON.parse(snap.val()));info("Salvato nel cloud ✓")}else{persist()}
+   if(snap.exists()){apply(JSON.parse(snap.val()));info("Salvato nel cloud ✓")}else{const nm=S.name;S={prv:{},v:{},x:{},f:{},n:{},p:{},mo:{},dd:{},pl:{},rv:{},ins:{},tr:[],blk:{},fb:{},lr:{},ev:{},hx:{},fam:[],open:null};firstRun();if(nm)S.name=nm;try{localStorage.removeItem(LK)}catch(e){}persist()}
    ready=true;render();
   });
  }catch(e){info("Offline: salvato solo su questo dispositivo")}
@@ -968,7 +978,8 @@ document.getElementById("sub").innerHTML=`<b style="color:var(--ink)">${pv}/${pt
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f2=Math.floor((b+8)/25),g=Math.floor((b-f2+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
 const HXD={"8-16":"16 agosto","12-7":"Sant'Ambrogio (Milano)"};const HX=()=>S.hx||HXD;
 function holSet(y){const s=new Set(["1-1","1-6","4-25","5-1","6-2","8-15","11-1","12-8","12-25","12-26",...Object.keys(HX())]);const e=easter(y);const pm=new Date(e);pm.setDate(e.getDate()+1);s.add(key(pm));return s}
-function famOf(dt){const k=key(dt);if(k==="3-24")return"Compleanno della mamma";const e=easter(dt.getFullYear());if(isoD(e)===isoD(dt))return"Pasqua";return""}
+const FAMD=[{k:"3-24",t:"Compleanno della mamma"}];const FAML=()=>S.fam==null?FAMD:S.fam;
+function famOf(dt){const k=key(dt);const fm=FAML().find(x=>x.k===k);if(fm)return fm.t;const e=easter(dt.getFullYear());if(isoD(e)===isoD(dt))return"Pasqua";return""}
 function bridges(Y){const HY=holSet(Y);const NM={"1-1":"Capodanno","1-6":"Epifania","4-25":"25 aprile","5-1":"1 maggio","6-2":"2 giugno","8-15":"Ferragosto","11-1":"Ognissanti","12-8":"Immacolata","12-25":"Natale","12-26":"Santo Stefano"};
 const sh=(x,n)=>{const r=new Date(x);r.setDate(x.getDate()+n);return r};const free=d=>d.getDay()%6===0||HY.has(key(d));
 const blk=d=>{let s=new Date(d),e=new Date(d);while(free(sh(s,-1)))s=sh(s,-1);while(free(sh(e,1)))e=sh(e,1);return[s,e]};
@@ -1082,13 +1093,28 @@ ${hasSea?`<tr><td>🌊 mare</td>${cl.months.map(m=>`<td>${m&&m.sea!=null?r0(m.se
 async function climFill(el){const n=el.querySelector("[data-cn]");if(!n)return;const c=byName[n.dataset.cn];const box=el.querySelector(".cmon");if(!box)return;const cl=await getClim(c);if(!el.isConnected)return;
 const mi=+box.dataset.m;const m=cl&&cl.months[mi-1];if(!m){box.innerHTML=`<div><span>Clima</span><b>non disponibile</b></div>`;return}const s=swim(m.sea);
 box.innerHTML=`<div><span>🌡️ ${ML[mi-1]}</span><b>${r0(m.mn)}°-${r0(m.mx)}°</b></div><div><span>🌧️ Pioggia</span><b>${r0(m.rd)} giorni</b></div>${s?`<div><span>🌊 Mare ${r0(m.sea)}°</span><b>${s[0]} ${s[1]}</b></div>`:""}`}
+
+/* ---------- impostazioni ---------- */
+function openSettings(){cur=null;sheet.innerHTML=`<button class="xbtn" data-close="1" aria-label="Chiudi">✕</button><h2 style="margin:0 0 12px">Impostazioni</h2>
+<div class="lbl">Il tuo nome</div><div class="addp"><input type="text" id="setName" value="${esc(S.name==null?"Dani":S.name)}" placeholder="Come ti chiami?"></div>
+<div class="lbl">Date importanti</div><p class="hint" style="margin:0 0 6px">Compleanni o anniversari: compaiono sul calendario ogni anno e ti avvisano se un viaggio ci cade sopra.</p>
+<div class="zones">${FAML().map((x,i)=>{const[m,d]=x.k.split("-");return `<div class="zone"><div class="zr"><div style="flex:1"><b>${d} ${M[m-1].toLowerCase()}</b> · ${esc(x.t)}</div><button class="px" data-fdel="${i}">✕</button></div></div>`}).join("")||'<span class="mt">Nessuna data.</span>'}</div>
+<div class="addp" style="margin-top:8px"><input type="date" id="setFD"><input type="text" id="setFT" placeholder="Es. Compleanno di Giulia"><button class="sm" data-fadd="1">Aggiungi</button></div>
+<div class="lbl">Account</div><button class="sm del" data-logout="1">Esci</button>`;
+scrim.classList.add("on");sheet.classList.add("on");
+const sn=document.getElementById("setName");sn.onchange=()=>{S.name=sn.value.trim();persist();head()}}
+setBtn.onclick=openSettings;
+sheet.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.fdel!==undefined){const l=FAML().slice();l.splice(+d.fdel,1);S.fam=l;persist();openSettings();cal2();return}
+if(d.fadd){const v=document.getElementById("setFD").value,t=document.getElementById("setFT").value.trim();if(!v||!t)return;const dt=DD(v);const l=FAML().slice();l.push({k:key(dt),t});S.fam=l;persist();openSettings();cal2();return}
+if(d.logout){try{firebase.auth().signOut()}catch(x){}try{localStorage.removeItem(LK)}catch(x){}closeSheet();location.reload()}});
 /* ---------- generale ---------- */
 {const dl=document.createElement("datalist");dl.id="allc";C.forEach(c=>dl.appendChild(new Option(c.n)));document.body.appendChild(dl)}
 let HTAB="map";
 function head(){if(HTAB==="ita")return headIta();const R=C.filter(c=>!c.meta),v=R.filter(c=>S.v[c.n]).length,p=v/R.length,r=32,L=2*Math.PI*r;
 document.getElementById("ring").innerHTML=`<svg width="74" height="74" viewBox="0 0 74 74"><circle cx="37" cy="37" r="${r}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="37" cy="37" r="${r}" fill="none" stroke="var(--sea)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-p)}" style="transition:stroke-dashoffset .6s"/></svg><b>${Math.round(p*100)}%</b>`;
 const cs=CONTS.filter(ct=>C.some(c=>c.ct===ct&&S.v[c.n])).length;
-document.querySelector("header h1").innerHTML='Il passaporto <span class="hand">di Dani</span>';document.getElementById("sub").innerHTML=`<b style="color:var(--ink)">${v}/${R.length} paesi</b> · ${cs}/${CONTS.length} continenti`}
+document.querySelector("header h1").innerHTML=S.name===null||S.name===undefined?'Il passaporto <span class="hand">di Dani</span>':S.name?`Il passaporto <span class="hand">di ${esc(S.name)}</span>`:'Il mio <span class="hand">passaporto</span>';document.getElementById("sub").innerHTML=`<b style="color:var(--ink)">${v}/${R.length} paesi</b> · ${cs}/${CONTS.length} continenti`}
 function ovr(){C.forEach(c=>{if(!c.m0){c.m0=c.m;c.d0=c.d}c.m=S.mo&&S.mo[c.n]?new Set(S.mo[c.n]):c.m0;c.d=S.dd&&S.dd[c.n]?S.dd[c.n]:c.d0})}
 function render(){ovr();head();ita();provDraw();if(typeof iTabs==="function")iTabs();paintMap();picks();list();favs();cal2()}
 function tab(t){HTAB=t;setTimeout(head,0);if(t==="ita"){itInit();setTimeout(ita,0)}if(t==="ins"&&typeof iTabs==="function")iTabs();document.querySelectorAll("nav.tab button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));scrollTo(0,0)}
