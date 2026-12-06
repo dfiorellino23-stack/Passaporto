@@ -327,7 +327,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="c2"></div>
 <div id="cal" hidden></div><div id="sum" hidden></div>
 </section>
-<p class="save" id="saveinfo"></p>
+<p class="save" id="saveinfo"></p><p class="save" style="margin-top:2px">versione 6 dicembre · v8</p>
 </main>
 
 <div class="scrim" id="scrim"></div>
@@ -394,11 +394,11 @@ const fmt=d=>d.getDate()+" "+M[d.getMonth()].toLowerCase();
 const parts=n=>n.split(/\s*[,+]\s*/).filter(Boolean);
 
 /* ---------- stato e salvataggio ---------- */
-let S={prv:{},v:{},x:{},f:{},n:{},p:{},mo:{},dd:{},pl:{},rv:{},ins:{},tr:[],blk:{},fb:{},lr:{},ev:{},hx:null,open:null};
+let S={prv:{},v:{},x:{},f:{},n:{},p:{},mo:{},dd:{},pl:{},rv:{},ins:{},tr:[],blk:{},fb:{},lr:{},ev:{},hx:{},fam:[],name:"",open:null};
 const LK="passaporto-dani-v2";
 let dbRef=null,saveT=null,ready=false;
 function info(t){const el=document.getElementById("saveinfo");if(el)el.textContent=t}
-function apply(o){if(!o)return false;["v","x","f","n","p","mo","dd","pl","rv","ins","tr","blk","fb","lr","ev","hx","mig","prv","fam"].forEach(k=>{if(o[k])S[k]=o[k]});if(o.name!==undefined)S.name=o.name;if(o.init){if(o.hx===undefined)S.hx=null;if(o.fam===undefined)S.fam=null;if(o.name===undefined)S.name=null}return true}
+function apply(o,cloud){if(!o)return false;["v","x","f","n","p","mo","dd","pl","rv","ins","tr","blk","fb","lr","ev","hx","mig","prv","fam"].forEach(k=>{if(o[k])S[k]=o[k]});if(o.name!==undefined)S.name=o.name;if(cloud&&o.init){if(o.hx===undefined)S.hx=null;if(o.fam===undefined)S.fam=null;if(o.name===undefined)S.name=null}return true}
 function firstRun(){C.forEach(c=>{if(c.w)S.x[c.n]=1});S.hx={};S.fam=[];S.name=""}
 function loadLocal(){try{const r=localStorage.getItem(LK);if(r)return JSON.parse(r)}catch(e){}return null}
 function persist(){clearTimeout(saveT);saveT=setTimeout(()=>{const data={v:S.v,x:S.x,f:S.f,n:S.n,p:S.p,mo:S.mo,dd:S.dd,pl:S.pl,rv:S.rv,ins:S.ins,tr:S.tr,blk:S.blk,fb:S.fb,prv:S.prv,lr:S.lr,ev:S.ev,hx:S.hx,fam:S.fam,name:S.name,mig:S.mig,init:1};
@@ -408,7 +408,7 @@ function loadScript(src){return new Promise((ok,ko)=>{const s=document.createEle
 function showLogin(){if(document.getElementById("lgn"))return;const d=document.createElement("div");d.id="lgn";
  d.style.cssText="position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px";
  let mode="in";
- const draw=()=>{d.innerHTML=`<div class="lgbox"><div style="font-size:42px">🧭</div><h2 style="margin:6px 0 4px">Il mio passaporto</h2><p class="hint" style="margin:0 0 14px">${mode==="up"?"Crea il tuo account: i tuoi viaggi li vedi solo tu.":mode==="reset"?"Ti mando un'email per scegliere una nuova password.":"Accedi per vedere i tuoi viaggi."}</p>
+ const draw=()=>{d.innerHTML=`<div class="lgbox"><div style="font-size:42px">🧭</div><h2 style="margin:6px 0 4px">Il mio passaporto</h2><div style="font-size:11px;color:var(--soft)">versione 6 dicembre · v8</div><p class="hint" style="margin:0 0 14px">${mode==="up"?"Crea il tuo account: i tuoi viaggi li vedi solo tu.":mode==="reset"?"Ti mando un'email per scegliere una nuova password.":"Accedi per vedere i tuoi viaggi."}</p>
  ${mode==="up"?'<input id="lgN" type="text" placeholder="Il tuo nome" autocomplete="given-name">':""}<input id="lgE" type="email" placeholder="Email" autocomplete="email">${mode!=="reset"?`<input id="lgP" type="password" placeholder="Password${mode==="up"?" (almeno 6 caratteri)":""}" autocomplete="${mode==="up"?"new-password":"current-password"}">`:""}
  <button id="lgB" class="btn" style="width:100%">${mode==="up"?"Crea account":mode==="reset"?"Invia email":"Accedi"}</button><p id="lgX" style="color:var(--coral);font-size:13px;min-height:18px"></p>
  <div class="lglinks">${mode!=="in"?'<button data-m="in">Ho già un account</button>':'<button data-m="up">Crea un account</button><button data-m="reset">Password dimenticata?</button>'}</div></div>`;
@@ -440,7 +440,7 @@ const gateT=setTimeout(()=>gate("Non riesco a collegarmi al server.<br><br>Se ha
    hideLogin();
    dbRef=firebase.database().ref("passaporto/"+u.uid+"/data");
    const snap=await dbRef.get();
-   if(snap.exists()){apply(JSON.parse(snap.val()));info("Salvato nel cloud ✓")}else{const nm=S.name;S={prv:{},v:{},x:{},f:{},n:{},p:{},mo:{},dd:{},pl:{},rv:{},ins:{},tr:[],blk:{},fb:{},lr:{},ev:{},hx:{},fam:[],open:null};firstRun();if(nm)S.name=nm;try{localStorage.removeItem(LK)}catch(e){}persist()}
+   if(snap.exists()){apply(JSON.parse(snap.val()),true);info("Salvato nel cloud ✓")}else{const nm=S.name;S={prv:{},v:{},x:{},f:{},n:{},p:{},mo:{},dd:{},pl:{},rv:{},ins:{},tr:[],blk:{},fb:{},lr:{},ev:{},hx:{},fam:[],open:null};firstRun();if(nm)S.name=nm;try{localStorage.removeItem(LK)}catch(e){}persist()}
    ready=true;render();
   });
  }catch(e){clearTimeout(gateT);gate("Non riesco a collegarmi al server.<br><br>Controlla la connessione, oppure apri il link in <b>Safari</b> o <b>Chrome</b> invece che dentro WhatsApp.")}
