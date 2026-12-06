@@ -154,6 +154,17 @@ a.chip{text-decoration:none;color:var(--ink)}
 .itl{background:var(--bg);border-radius:14px;padding:10px 12px}.istop{display:flex;gap:10px;align-items:flex-start}.istop b{font-size:14.5px}.idot{width:12px;height:12px;border-radius:50%;background:var(--sea);margin-top:4px;flex:none}.idays{display:inline-block;margin-left:8px;background:var(--seaS);color:var(--sea);border-radius:8px;padding:1px 7px;font-size:12px;font-weight:700}.ilink{width:2px;height:14px;background:var(--line);margin:2px 0 2px 5px}
 details.reg summary{gap:8px}.rbody{padding:0 14px 14px}
 .offw{background:var(--bg);border-radius:12px;padding:8px 11px;margin-top:8px;font-size:13.5px}.offw ul,.offl{margin:4px 0 0;padding-left:18px;line-height:1.45}
+
+/* mazzo: la carta in cima sta nel flusso, quelle dietro sono solo sagome */
+.deck{position:relative;height:auto!important;min-height:0!important}
+.deck .dcard[data-pos="0"]{position:relative!important;top:auto!important;z-index:3}
+.deck .dcard[data-pos="1"],.deck .dcard[data-pos="2"]{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:0!important;height:auto!important;overflow:hidden!important}
+.deck .dcard[data-pos="1"]{z-index:2;transform:translateY(10px) scale(.96)!important}.deck .dcard[data-pos="2"]{z-index:1;transform:translateY(20px) scale(.92)!important}
+.deck .dcard[data-pos="1"]>*,.deck .dcard[data-pos="2"]>*{visibility:hidden}
+.deck{margin-bottom:26px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dcard{background:linear-gradient(165deg,color-mix(in srgb,var(--hc) 55%,#fff),color-mix(in srgb,var(--hc) 22%,#fff) 75%)!important}}
+:root[data-theme="dark"] .dcard{background:linear-gradient(165deg,color-mix(in srgb,var(--hc) 55%,#fff),color-mix(in srgb,var(--hc) 22%,#fff) 75%)!important}
+.dcard .dsub,.dcard h2,.dcard h5,.dcard li,.dcard b,.dcard span{color:#14202b}
 .zr{display:flex;align-items:center;gap:6px}.pv,.pf,.px{width:32px;height:32px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:800;color:var(--soft)}.pv.on{background:var(--sea);border-color:var(--sea);color:#fff}.pf.on{background:var(--sun);border-color:var(--sun);color:#1b2b3a}.px{border:0;background:none}
 .addp{display:flex;gap:6px;flex-wrap:wrap}.addp input{flex:1;min-width:150px}
 .zones{display:flex;flex-direction:column;gap:6px}.zone{background:var(--bg);border-radius:12px;padding:8px 11px;border:1.5px solid transparent}.zone.hit{border-color:var(--sea)}.zone b{font-size:14px}.zone .zm{font-size:12px;color:var(--soft)}
@@ -328,7 +339,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="c2"></div>
 <div id="cal" hidden></div><div id="sum" hidden></div>
 </section>
-<p class="save" id="saveinfo"></p><p class="save" style="margin-top:2px">versione 6 dicembre · v14</p>
+<p class="save" id="saveinfo"></p><p class="save" style="margin-top:2px">versione 6 dicembre · v15</p>
 </main>
 
 <div class="scrim" id="scrim"></div>
@@ -409,7 +420,7 @@ function loadScript(src){return new Promise((ok,ko)=>{const s=document.createEle
 function showLogin(){if(document.getElementById("lgn"))return;const d=document.createElement("div");d.id="lgn";
  d.style.cssText="position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px";
  let mode="in";
- const draw=()=>{d.innerHTML=`<div class="lgbox"><div style="font-size:42px">🧭</div><h2 style="margin:6px 0 4px">Il mio passaporto</h2><div style="font-size:11px;color:var(--soft)">versione 6 dicembre · v14</div><p class="hint" style="margin:0 0 14px">${mode==="up"?"Crea il tuo account: i tuoi viaggi li vedi solo tu.":mode==="reset"?"Ti mando un'email per scegliere una nuova password.":"Accedi per vedere i tuoi viaggi."}</p>
+ const draw=()=>{d.innerHTML=`<div class="lgbox"><div style="font-size:42px">🧭</div><h2 style="margin:6px 0 4px">Il mio passaporto</h2><div style="font-size:11px;color:var(--soft)">versione 6 dicembre · v15</div><p class="hint" style="margin:0 0 14px">${mode==="up"?"Crea il tuo account: i tuoi viaggi li vedi solo tu.":mode==="reset"?"Ti mando un'email per scegliere una nuova password.":"Accedi per vedere i tuoi viaggi."}</p>
  ${mode==="up"?'<input id="lgN" type="text" placeholder="Il tuo nome" autocomplete="given-name">':""}<input id="lgE" type="email" placeholder="Email" autocomplete="email">${mode!=="reset"?`<input id="lgP" type="password" placeholder="Password${mode==="up"?" (almeno 6 caratteri)":""}" autocomplete="${mode==="up"?"new-password":"current-password"}">`:""}
  <button id="lgB" class="btn" style="width:100%">${mode==="up"?"Crea account":mode==="reset"?"Invia email":"Accedi"}</button><p id="lgX" style="color:var(--coral);font-size:13px;min-height:18px"></p>
  <div class="lglinks">${mode!=="in"?'<button data-m="in">Ho già un account</button>':'<button data-m="up">Crea un account</button><button data-m="reset">Password dimenticata?</button>'}</div></div>`;
@@ -808,7 +819,7 @@ else iRes.innerHTML=`<div class="dcount" id="dCount">${top.length?left+" carte r
 <div id="rbBox">${PEND?reasonBar():""}</div><p class="hint" style="text-align:center;margin-top:4px">Scorri a destra per salvarla nelle idee, a sinistra per saltarla.</p>
 <div style="text-align:center;margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="sm" id="iList">📋 Vedi tutte in lista</button><button class="sm" id="iIdeas">💡 Le mie idee</button></div>`;
 const el=iRes.querySelector('.dcard[data-pos="0"]');if(el){drag(el);fitDeck();climFill(el).then(fitDeck)}else fitDeck()}
-function fitDeck(){const dk=iRes.querySelector(".deck");if(!dk)return;const cs=[...dk.querySelectorAll(".dcard")];const h=Math.max(300,...cs.map(c=>c.offsetHeight+(+c.dataset.pos||0)*12));dk.style.height=h+"px"}
+function fitDeck(){const dk=iRes.querySelector(".deck");if(!dk)return;dk.style.height="";return;const cs=[...dk.querySelectorAll(".dcard")];const h=Math.max(300,...cs.map(c=>c.offsetHeight+(+c.dataset.pos||0)*12));dk.style.height=h+"px"}
 function act(kind){const it=DK.q.shift();if(!it)return;const n=it.c.n;DK.h.push({it,kind,prev:S.ins[n]});if(DK.h.length>30)DK.h.shift();
 if(kind==="yes"){S.ins[n]=Date.now();IR.dis.add(n);persist();toast(`💡 ${n} aggiunto alle idee di viaggio`);iTabs()}else if(kind==="no"){IR.dis.add(n);PEND={c:it.c,N:iNow()}}dDraw()}
 function fly(el,kind){const dx=kind==="yes"?1:kind==="no"?-1:0;el.style.transition="transform .3s ease, opacity .3s";el.style.transform=`translate(${dx*500}px,${kind==="been"?-500:0}px) rotate(${dx*25}deg)`;el.style.opacity="0";setTimeout(()=>act(kind),260)}
@@ -1097,7 +1108,7 @@ return `<div class="ctab"><table><tr><th></th>${M.map((m,i)=>`<th><button class=
 <tr><td>🌧️ giorni</td>${cl.months.map(m=>`<td>${m?r0(m.rd):"–"}</td>`).join("")}</tr>
 ${hasSea?`<tr><td>🌊 mare</td>${cl.months.map(m=>`<td>${m&&m.sea!=null?r0(m.sea)+"°":"–"}</td>`).join("")}</tr><tr><td>🏊 bagno</td>${cl.months.map(m=>{const s=m&&swim(m.sea);return `<td title="${s?s[1]:""}">${s?s[0]:"–"}</td>`}).join("")}</tr>`:""}</table></div>
 ${offHTML(c,cl)?`<div class="offw"><b>🤔 Perché non tutto l'anno?</b><ul>${offHTML(c,cl)}</ul></div>`:""}<p class="hint" style="margin:6px 0 0">Medie 2023-2025 a ${esc(cl.place)}${cl.seaPlace&&cl.seaPlace!==cl.place?`, mare a ${esc(cl.seaPlace)}`:""} (dati Open-Meteo). I mesi in giallo sono il periodo migliore: toccali per cambiarlo. Bagno: 🏊 25°+ · 🙂 23-24° · 🥶 21-22° · ❄️ sotto 21°, valori indicativi.</p>`}
-async function climFill(el){const n=el.querySelector("[data-cn]");if(!n)return;const c=byName[n.dataset.cn];const box=el.querySelector(".cmon");if(!box)return;const cl=await getClim(c);if(!el.isConnected)return;const ol=el.querySelector(".offl");if(ol){const h=offHTML(c,cl);ol.innerHTML=h;ol.parentElement.hidden=!h}
+async function climFill(el){const n=el.querySelector("[data-cn]");if(!n)return;const c=byName[n.dataset.cn];const box=el.querySelector(".cmon");if(!box)return;const cl=await Promise.race([getClim(c),new Promise(r=>setTimeout(()=>r(null),15000))]);if(!el.isConnected)return;const ol=el.querySelector(".offl");if(ol){const h=offHTML(c,cl);ol.innerHTML=h;ol.parentElement.hidden=!h}
 const mi=+box.dataset.m;const m=cl&&cl.months[mi-1];if(!m){box.innerHTML=`<div><span>Clima</span><b>non disponibile</b></div>`;return}const s=swim(m.sea);
 box.innerHTML=`<div><span>🌡️ ${ML[mi-1]}</span><b>${r0(m.mn)}°-${r0(m.mx)}°</b></div><div><span>🌧️ Pioggia</span><b>${r0(m.rd)} giorni</b></div>${s?`<div><span>🌊 Mare ${r0(m.sea)}°</span><b>${s[0]} ${s[1]}</b></div>`:""}`}
 
